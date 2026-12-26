@@ -4,6 +4,19 @@
 
 This Codex skill guides a visual novel port from a recorded interaction to a reproducible check. It covers Godot scene ownership, event routing, animation, resource scheduling and save restoration. The Chinese field guides cover source-engine behavior, UI fidelity, performance, Android controls, testing and the first QLiE case study.
 
+## LimeLight Lemonade Jam · A stale thumbnail that disappears by the last frame
+
+[Field notes in Chinese](skills/galgame-godot-port/references/limelight.md) · [Replay UI before and after hiding the controls](https://github.com/keshi77Y/galgame-godot-port/tree/artbook/cases/limelight) · [Synthetic failure](examples/stale-gallery.json)
+
+![Opening eight thumbnails on Windows, one run per build](skills/galgame-godot-port/assets/limelight-timing.svg)
+
+Run both commands from the repository root. The second exits with code 1 at `b frame 1 slot 1`. A late callback came from the previous visit even though both pages expected the same asset ID. This synthetic test illustrates a failure mode. The reported phone incident remains unconfirmed.
+
+```sh
+python skills/galgame-godot-port/scripts/check_gallery.py
+python skills/galgame-godot-port/scripts/check_gallery.py examples/stale-gallery.json
+```
+
 ## Taking over a playable but incomplete build
 
 In the earlier build, 14 missing choice points were inside chapters that were already present. Compare independent source IDs with the build before prioritizing polish. The [production guide](skills/galgame-godot-port/references/delivery.md) covers branch recovery, selective retests and evidence reuse. The [retrospective](skills/galgame-godot-port/references/sanoba.md#lessons) explains which decisions helped or hurt.

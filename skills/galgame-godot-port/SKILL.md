@@ -24,6 +24,8 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 5. **性能**　读[资源与性能](references/performance.md)。定位加载、解码、合成、提交及释放的各自成本。用同一场景做单变量对照，记录画质、等待和内存代价。按需参考[首个 QLiE 案例](references/qlie.md)，不外推其他作品。
 6. **验收**　读[脚本与证据边界](references/validation.md)。在当前 Skill 目录运行 `python scripts/check_port.py` 验证合成样例。实际项目使用自己的约定和采集文件。需要画面复核时使用 `scripts/check_ui.py`。需要引擎内的合成状态检查时运行 `scripts/run_probe.py --godot` 并指定控制台程序。不将样例通过标为项目通过。
 
+7. **鉴赏串页、差分残影与单 APK**　读[橘光柠水随想曲案例](references/limelight.md)。切页时记录每格的请求来源和实际显示，运行 `python scripts/check_gallery.py trace.json` 查中途闪图与掉图。隐藏恢复要检查剧情位置，打包后要抽查高偏移读回。桌面、验签与真机结论分开记录。
+
 ## 收尾
 
 先复测本次缺陷、受影响依赖和边界。输入、源码、依赖、配置及环境一致时引用已有证据，保留来源。共享逻辑改变或证据失效时说明原因再扩测。避免每个小修改都整套复制、导出和重跑。打包、安装、外发、跨台操作与历史清理按本次授权执行。

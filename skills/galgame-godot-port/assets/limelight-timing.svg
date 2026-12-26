@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="348" viewBox="0 0 1060 348" role="img" aria-labelledby="title desc">
+  <title id="title">LimeLight · Time from opening the gallery to eight visible thumbnails</title>
+  <desc id="desc">Windows, one observation per build. Synchronous first frame with all tiles at 408.59 milliseconds. Queued controls at 12.86, first tile at 98.26 and all tiles at 309.94. Slowest queued frame interval 85.41 milliseconds.</desc>
+  <rect width="1060" height="348" rx="20" fill="#0a203a"/>
+  <g font-family="Segoe UI,Helvetica,Arial,sans-serif" fill="#f1f7ff">
+    <text x="40" y="43" font-size="16" fill="#ffdb2f" letter-spacing="3" font-weight="bold">LIMELIGHT  /  CG GALLERY</text>
+    <text x="1015" y="43" font-size="16" fill="#b9d1e6" text-anchor="end">Windows  ·  1 run per build  ·  elapsed ms</text>
+    <g text-anchor="middle" font-size="16" fill="#b9d1e6">
+      <path d="M178 96v162" stroke="#264263"/><text x="178" y="82">0</text>
+      <path d="M268 96v162" stroke="#264263"/><text x="268" y="82">50</text>
+      <path d="M358 96v162" stroke="#264263"/><text x="358" y="82">100</text>
+      <path d="M448 96v162" stroke="#264263"/><text x="448" y="82">150</text>
+      <path d="M538 96v162" stroke="#264263"/><text x="538" y="82">200</text>
+      <path d="M628 96v162" stroke="#264263"/><text x="628" y="82">250</text>
+      <path d="M718 96v162" stroke="#264263"/><text x="718" y="82">300</text>
+      <path d="M808 96v162" stroke="#264263"/><text x="808" y="82">350</text>
+      <path d="M898 96v162" stroke="#264263"/><text x="898" y="82">400</text>
+      <path d="M988 96v162" stroke="#264263"/><text x="988" y="82">450</text>
+    </g>
+    <g font-size="20" font-weight="bold">
+      <text x="40" y="154">All at once</text>
+      <text x="40" y="228">Queued</text>
+    </g>
+    <path d="M178 147H913.46" stroke="#ffdb2f" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="913.46" cy="147" r="10" fill="#ffdb2f"/>
+    <text x="919" y="126" fill="#ffdb2f" text-anchor="end" font-size="18">First frame · 8 tiles · 408.59</text>
+    <path d="M178 221H735.888" stroke="#44d7ce" stroke-width="6" stroke-linecap="round"/>
+    <g stroke="#44d7ce" fill="#0a203a" stroke-width="4">
+      <circle cx="201.144" cy="221" r="9"/>
+      <circle cx="354.875" cy="221" r="9"/>
+      <circle cx="394.391" cy="221" r="6"/>
+      <circle cx="435.254" cy="221" r="6"/>
+      <circle cx="476.616" cy="221" r="6"/>
+      <circle cx="519.395" cy="221" r="6"/>
+      <circle cx="561.159" cy="221" r="6"/>
+      <circle cx="705.807" cy="221" r="6"/>
+      <circle cx="735.888" cy="221" r="9"/>
+    </g>
+    <g font-size="18" fill="#83fff1" text-anchor="middle">
+      <text x="201" y="201">UI · 12.86</text>
+      <text x="355" y="257">1 tile · 98.26</text>
+      <text x="736" y="201">8 tiles · 309.94</text>
+    </g>
+    <path d="M40 281H1016" stroke="#39516a"/>
+    <text x="40" y="321" font-size="19">The first thumbnail still took another <tspan font-weight="bold" fill="#ffdb2f">85.41 ms</tspan> after the controls appeared.</text>
+  </g>
+</svg>

@@ -8,6 +8,19 @@
 
 [![从一部作品走向第二部，点击翻阅八章图册](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/pages/08.png)](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
 
+## 橘光柠水随想曲 · 切页时闪了一下，最后一帧却完全正确
+
+[移植复盘与实测数据](skills/galgame-godot-port/references/limelight.md) · [同一句回放，隐藏界面前后对照](https://github.com/keshi77Y/galgame-godot-port/tree/artbook/cases/limelight) · [合成反例](examples/stale-gallery.json)
+
+![八张鉴赏图的加载过程，Windows 各测一次](skills/galgame-godot-port/assets/limelight-timing.svg)
+
+在仓库根目录运行下面两条命令。第二条预期退出码为 1。页面 b的素材 ID 正确，但中间一帧使用了上一页的请求，检查器会定位到 `b frame 1 slot 1`。这个例子模拟排障方法，真机疑似串页尚未稳定复现。
+
+```sh
+python skills/galgame-godot-port/scripts/check_gallery.py
+python skills/galgame-godot-port/scripts/check_gallery.py examples/stale-gallery.json
+```
+
 ## 接手能运行、但可能漏剧情的工程
 
 《魔女的夜宴》0.8.0 已有 89 章。重新核对原作才发现，**14 个漏掉的选择点就藏在这些已经入包的章节里**。这份 Skill 现在先按原作查输入范围，再从真实入口补分支。你可以从一次删减、一次错误返回或一次读档失败开始。

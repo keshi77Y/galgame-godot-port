@@ -1,0 +1,19 @@
+{
+  "pages": [
+    {
+      "visit": "a", "expected": ["chord", "bridge"], "interrupted": true,
+      "frames": [
+        {"us": 12000, "cells": [null, null]},
+        {"us": 42000, "cells": [["a", "chord"], null]}
+      ]
+    },
+    {
+      "visit": "b", "expected": ["encore", "bridge"],
+      "frames": [
+        {"us": 15000, "cells": [null, null]},
+        {"us": 37000, "cells": [["b", "encore"], ["a", "bridge"]]},
+        {"us": 58000, "cells": [["b", "encore"], ["b", "bridge"]]}
+      ]
+    }
+  ]
+}
