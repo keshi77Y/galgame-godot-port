@@ -8,6 +8,14 @@
 
 [![从一部作品走向第二部，点击翻阅八章图册](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/pages/08.png)](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
 
+## 《魔女的夜宴》案例 · 走完 12 个结局，为什么还有 561 行没走到？
+
+[![12 条桌面路径合并后的剧情行覆盖分布](skills/galgame-godot-port/assets/sanoba-coverage.svg)](skills/galgame-godot-port/references/sanoba.md)
+
+[阅读复盘](skills/galgame-godot-port/references/sanoba.md) · [覆盖检查脚本](skills/galgame-godot-port/scripts/check_coverage.py) · [合成样例](examples/coverage/)
+
+合并 12 条路径后，101 章和 46 个选择点都有记录。按行号求差集，仍有 25 章值得补测。复盘还记录了 Android 一次返回关闭两层界面的问题，以及怎样把改名后的安装包对应到正确的真机报告。
+
 ## 复现一次误翻页
 
 在仓库根目录运行，需 Python 3.11 或更高版本。以下命令只读合成记录，无需原作、手机或引擎 SDK。

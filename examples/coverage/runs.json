@@ -1,0 +1,4 @@
+[
+  {"chapters":["opening","garden"], "choices":["gate"], "endings":["dawn"], "rows":["opening.1","garden.1","garden.3"]},
+  {"chapters":["opening","garden"], "choices":["gate"], "endings":["night"], "rows":["opening.1","garden.3"]}
+]

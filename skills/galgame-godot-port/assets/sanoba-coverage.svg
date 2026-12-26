@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 438" width="1260" height="438" role="img" aria-labelledby="title description">
+  <title id="title">Sanoba Witch · Godot 4.8 · 12 个结局与 561 行未覆盖记录</title>
+  <desc id="description">桌面实测访问 52635 行，编译 53196 行。右侧 25 根柱从高到低排列，每根代表一章内未访问的行数。前四章合计 202 行。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#190f39"/><stop offset=".62" stop-color="#301870"/><stop offset="1" stop-color="#3e179f"/>
+    </linearGradient>
+    <path id="star" d="M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10" fill="#ffcf8d"/>
+  </defs>
+  <rect width="1260" height="438" rx="24" fill="url(#sky)"/>
+  <g fill="none" stroke="#efdfff" opacity=".14">
+    <circle cx="1160" cy="20" r="142"/><circle cx="1160" cy="20" r="160"/>
+    <path d="M0 388 Q172 330 365 438M0 405 Q158 355 318 438"/>
+    <path d="M478 46V389"/>
+  </g>
+  <path fill="#ffb45c" d="M88 43a30 30 0 1 0 27 41A32 32 0 0 1 88 43Z"/>
+  <use href="#star" x="100" y="59"/><use href="#star" x="1061" y="72"/><use href="#star" x="1174" y="112"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#efdfff">
+    <text x="136" y="69" font-size="18" letter-spacing="3" font-weight="600">SANOBA WITCH</text>
+    <text x="136" y="94" font-size="15" letter-spacing="2">GODOT 4.8   /   0.9.0-CN</text>
+    <text x="54" y="215" fill="#fff" font-size="108" font-weight="700">561</text>
+    <text x="60" y="262" font-size="30" font-weight="600">未访问的剧情行</text>
+    <text x="60" y="315" font-size="21">52,635 / 53,196 行已走到</text>
+    <text x="60" y="351" font-size="21">12 个结局 · 101 章 · 46 个选择点</text>
+    <text x="530" y="77" font-size="28" font-weight="600">25 章仍有未访问的剧情行</text>
+    <text x="531" y="113" font-size="19" fill="#efdaff">按未访问行数降序排列，每柱代表一章</text>
+    <g stroke="#efdfff" stroke-opacity=".2" stroke-dasharray="3 6">
+      <path d="M530 152H1200M530 252H1200M530 352H1200"/>
+    </g>
+    <rect x="532" y="140" width="17" height="212" rx="4" fill="#ffae57"/>
+    <rect x="559" y="148" width="17" height="204" rx="4" fill="#ffae57"/>
+    <rect x="586" y="156" width="17" height="196" rx="4" fill="#ffae57"/>
+    <rect x="613" y="156" width="17" height="196" rx="4" fill="#ffae57"/>
+    <rect x="640" y="168" width="17" height="184" rx="4" fill="#d6bfff"/>
+    <rect x="667" y="184" width="17" height="168" rx="4" fill="#d6bfff"/>
+    <rect x="694" y="224" width="17" height="128" rx="4" fill="#d6bfff"/>
+    <rect x="721" y="224" width="17" height="128" rx="4" fill="#d6bfff"/>
+    <rect x="748" y="240" width="17" height="112" rx="4" fill="#d6bfff"/>
+    <rect x="775" y="264" width="17" height="88" rx="4" fill="#d6bfff"/>
+    <rect x="802" y="268" width="17" height="84" rx="4" fill="#d6bfff"/>
+    <rect x="829" y="268" width="17" height="84" rx="4" fill="#d6bfff"/>
+    <rect x="856" y="272" width="17" height="80" rx="4" fill="#d6bfff"/>
+    <rect x="883" y="288" width="17" height="64" rx="4" fill="#d6bfff"/>
+    <rect x="910" y="288" width="17" height="64" rx="4" fill="#d6bfff"/>
+    <rect x="937" y="296" width="17" height="56" rx="4" fill="#d6bfff"/>
+    <rect x="964" y="320" width="17" height="32" rx="4" fill="#d6bfff"/>
+    <rect x="991" y="324" width="17" height="28" rx="4" fill="#d6bfff"/>
+    <rect x="1018" y="328" width="17" height="24" rx="4" fill="#d6bfff"/>
+    <rect x="1045" y="328" width="17" height="24" rx="4" fill="#d6bfff"/>
+    <rect x="1072" y="328" width="17" height="24" rx="4" fill="#d6bfff"/>
+    <rect x="1099" y="332" width="17" height="20" rx="4" fill="#d6bfff"/>
+    <rect x="1126" y="332" width="17" height="20" rx="4" fill="#d6bfff"/>
+    <rect x="1153" y="336" width="17" height="16" rx="4" fill="#d6bfff"/>
+    <rect x="1180" y="344" width="17" height="8" rx="4" fill="#d6bfff"/>
+    <g fill="#efdfff" font-size="15" text-anchor="end">
+      <text x="1226" y="158">50</text><text x="1226" y="258">25</text><text x="1226" y="358">0</text>
+    </g>
+    <rect x="532" y="383" width="12" height="12" rx="3" fill="#ffae57"/>
+    <text x="557" y="395" font-size="19">第 009、313、315、216 章合计 202 行</text>
+  </g>
+</svg>

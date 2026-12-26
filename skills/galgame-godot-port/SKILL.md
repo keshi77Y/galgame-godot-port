@@ -16,6 +16,8 @@ description: 将获得授权的 GAL、ADV 或视觉小说工程移植至 Godot�
 5. **性能**　读[资源与性能](references/performance.md)。定位加载、解码、合成、提交及释放的各自成本。用同一场景做单变量对照，记录画质、等待和内存代价。按需参考[首个 QLiE 案例](references/qlie.md)，不外推其他作品。
 6. **验收**　读[脚本与证据边界](references/validation.md)。在当前 Skill 目录运行 `python scripts/check_port.py` 验证合成样例。实际项目使用自己的约定和采集文件。需要画面复核时使用 `scripts/check_ui.py`。需要引擎内的合成状态检查时运行 `scripts/run_probe.py --godot` 并指定控制台程序。不将样例通过标为项目通过。
 
+剧情验收可参考[《魔女的夜宴》复盘](references/sanoba.md)。按同一构建的稳定编号汇总各路径，用 `scripts/check_coverage.py` 分别核对章节、选择点、结局和对白行，另行检查选项、顺序与实际画面。
+
 ## 交付
 
 给出修改位置、复现动作、预期与实测、证据和仍需人工核实的事项。区分原版已有行为、批准的移动端差异和待修问题。只在任务涵盖时打包、安装或发布。分享时排除原作素材、私有工程、完整日志、签名材料和个人路径。

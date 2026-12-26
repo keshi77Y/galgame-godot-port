@@ -4,6 +4,16 @@
 
 This Codex skill guides a visual novel port from a recorded interaction to a reproducible check. It covers Godot scene ownership, event routing, animation, resource scheduling and save restoration. The Chinese field guides cover source-engine behavior, UI fidelity, performance, Android controls, testing and the first QLiE case study.
 
+## Sanoba Witch case study
+
+Twelve desktop playthroughs reached all twelve endpoints, but left 561 of 53,196 compiled rows unseen across 25 chapters. [Read the case study in Chinese](skills/galgame-godot-port/references/sanoba.md) or [try the synthetic example](examples/coverage/).
+
+```sh
+python skills/galgame-godot-port/scripts/check_coverage.py examples/coverage/source.json examples/coverage/runs.json
+```
+
+Expect exit code 1. Both endings were recorded, but the union of visits omits `garden.2`. The checker compares sets of chapter, choice point, ending and row IDs. It cannot validate event order, individual options or rendering.
+
 ## Try the offline checks
 
 Run from the repository root with Python 3.11 or later. The fixtures contain only synthetic actions and geometry.
