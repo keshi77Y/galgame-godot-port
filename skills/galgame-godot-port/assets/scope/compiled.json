@@ -1,0 +1,7 @@
+{
+  "chapters": ["01", "02.sun", "02.rain"],
+  "choices": ["01/gate"],
+  "options": ["01/gate:sun", "01/gate:rain"],
+  "endings": ["sun", "rain"],
+  "cg_groups": ["courtyard", "courtyard-preview"]
+}

@@ -8,6 +8,20 @@
 
 [![从一部作品走向第二部，点击翻阅八章图册](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/pages/08.png)](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
 
+## 接手能运行、但可能漏剧情的工程
+
+《魔女的夜宴》0.8.0 已有 89 章。重新核对原作才发现，**14 个漏掉的选择点就藏在这些已经入包的章节里**。这份 Skill 现在先按原作查输入范围，再从真实入口补分支。你可以从一次删减、一次错误返回或一次读档失败开始。
+
+[怎样选择下一个要修的问题](skills/galgame-godot-port/references/delivery.md) · [前期做对与做错的事](skills/galgame-godot-port/references/sanoba.md#lessons) · [原作、编译与实跑对账](skills/galgame-godot-port/references/validation.md#scope)
+
+在仓库根目录试下面的合成反例。两个清单的事件图组数相同，但有一组被预览图顶替。运行后应看到缺失的投信选择、未走到的雨天分支和多出的预览图，退出码为 1。还没有实跑记录时可以省略第二个文件。
+
+```sh
+cd skills/galgame-godot-port
+python scripts/check_coverage.py assets/scope/source.json assets/scope/runs.json --compiled assets/scope/compiled.json
+cd ../..
+```
+
 ## 《魔女的夜宴》案例 · 走完 12 个结局，为什么还有 561 行没走到？
 
 [![12 条桌面路径合并后的剧情行覆盖分布](skills/galgame-godot-port/assets/sanoba-coverage.svg)](skills/galgame-godot-port/references/sanoba.md)
@@ -61,6 +75,7 @@ python skills/galgame-godot-port/scripts/run_probe.py --godot "PATH/TO/Godot_con
 | 06 Android | [PC 输入映射、三种布局与返回规则](skills/galgame-godot-port/references/android.md) |
 | 07 自动化 | [检查脚本说明](skills/galgame-godot-port/references/validation.md) · [验收用例表](skills/galgame-godot-port/assets/checklist.csv) |
 | 08 扩展 | [《近月 2 FV》观察及下一部作品接入](skills/galgame-godot-port/references/qlie.md) |
+| 09 迭代 | [接手旧工程、选本轮目标与增量复测](skills/galgame-godot-port/references/delivery.md) |
 
 ## 案例与许可
 

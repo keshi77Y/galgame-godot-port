@@ -1,0 +1,7 @@
+{
+  "chapters": ["01", "02.sun", "02.rain", "after"],
+  "choices": ["01/gate", "02.rain/letter"],
+  "options": ["01/gate:sun", "01/gate:rain", "02.rain/letter:send", "02.rain/letter:keep"],
+  "endings": ["sun", "rain"],
+  "cg_groups": ["courtyard", "postbox"]
+}

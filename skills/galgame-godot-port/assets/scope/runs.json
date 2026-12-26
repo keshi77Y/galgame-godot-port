@@ -1,0 +1,9 @@
+[
+  {
+    "chapters": ["01", "02.sun"],
+    "choices": ["01/gate"],
+    "options": ["01/gate:sun"],
+    "endings": ["sun"],
+    "cg_groups": ["courtyard"]
+  }
+]
