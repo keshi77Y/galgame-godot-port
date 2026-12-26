@@ -33,6 +33,7 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 
 | 案例 | 重点验证 |
 | --- | --- |
+| [近月一代 · 错题本](references/moon1.md) | 退场后跨句残留、读档复现、立绘与头像联动、回顾误判 |
 | [近月 2 FV](references/qlie.md) | 隐藏工具栏的点按归属、空快读、双端内存测量 |
 | [魔女的夜宴](references/sanoba.md) | 章内漏选项、结局覆盖、读档换线、人物运镜与增量复测 |
 | [橘光柠水随想曲](references/limelight.md) | 鉴赏中途闪图、差分残影、隐藏恢复、单 APK 高偏移读回 |

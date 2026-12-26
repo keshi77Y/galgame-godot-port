@@ -1,0 +1,22 @@
+{
+  "slots": ["left", "speaker"],
+  "initial": {"left": "guest-smile", "speaker": "host-neutral"},
+  "stops": [
+    {"id": "s1", "changes": []},
+    {"id": "s2", "changes": [["left", null], ["speaker", "host-talk"]]},
+    {"id": "s3", "changes": []},
+    {"id": "s4", "changes": [["left", "guest-idle"], ["left", "guest-wave"]]}
+  ],
+  "visits": [
+    {"id": "forward", "first": "s1", "last": "s4", "frames": [
+      {"at": "s1", "visible": {"left": "guest-smile", "speaker": "host-neutral"}},
+      {"at": "s2", "visible": {"speaker": "host-talk"}},
+      {"at": "s3", "visible": {"speaker": "host-talk"}},
+      {"at": "s4", "visible": {"left": "guest-wave", "speaker": "host-talk"}}
+    ]},
+    {"id": "resume", "first": "s3", "last": "s4", "frames": [
+      {"at": "s3", "visible": {"speaker": "host-talk"}},
+      {"at": "s4", "visible": {"left": "guest-wave", "speaker": "host-talk"}}
+    ]}
+  ]
+}

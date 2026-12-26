@@ -22,6 +22,7 @@ Copy the entire [`galgame-godot-port` directory](skills/galgame-godot-port/) int
 
 | Case branch | Question | Read on main |
 | --- | --- | --- |
+| [Tsuki ni Yorisou Otome no Sahou](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | Why does a character reappear several lines after leaving? | [Stage state and a failing save example](skills/galgame-godot-port/references/moon1.md) |
 | [Tsuki ni Yorisou Otome no Sahou 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | Why can tapping a hidden Save button advance the story? | [Input and memory](skills/galgame-godot-port/references/qlie.md) |
 | [Sanoba Witch](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | Why did 12 endings leave 561 rows unseen? | [Coverage and regression](skills/galgame-godot-port/references/sanoba.md) |
 | [LimeLight Lemonade Jam](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | How can a correct final frame hide a stale thumbnail? | [Frame traces and packaging](skills/galgame-godot-port/references/limelight.md) |

@@ -22,6 +22,7 @@
 
 | 作品分支 | 从一个问题入手 | 在主分支阅读 |
 | --- | --- | --- |
+| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 角色已经退场，为什么隔几句又出现？ | [错题本与读档反例](skills/galgame-godot-port/references/moon1.md) |
 | [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
 | [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
 | [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
