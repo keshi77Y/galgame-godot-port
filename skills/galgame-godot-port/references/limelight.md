@@ -1,4 +1,15 @@
-# 橘光柠水随想曲 · 从漏接正文到单 APK 交付
+# 《橘光柠水随想曲》 · 鉴赏页一闪而过的旧图
+
+<!-- case: limelight -->
+
+> 请用 $galgame-godot-port 参照《橘光柠水随想曲》，逐帧追踪切页时每个格子的请求来源、实际图像和显示顺序。标出第一帧错误，再检查离开后重新进入同一页。
+
+在仓库根目录运行下面的合成实验。第一条应通过，第二条预期返回 1。新页最后一帧看起来正确，但检查器能发现中途仍用了上一次访问的请求。这个反例演示排查方法，真机疑似串页尚未稳定复现。
+
+```sh
+python skills/galgame-godot-port/scripts/check_gallery.py
+python skills/galgame-godot-port/scripts/check_gallery.py examples/stale-gallery.json
+```
 
 [回到 Skill](../SKILL.md) · [同一句回放的界面对照](https://github.com/keshi77Y/galgame-godot-port/tree/artbook/cases/limelight) · [鉴赏检查器](../scripts/check_gallery.py) · [合成记录](../assets/gallery.json)
 

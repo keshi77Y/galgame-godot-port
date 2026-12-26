@@ -9,6 +9,15 @@
 
 请只提交有权按 [MIT](LICENSE) 分享的原创内容。请勿上传游戏包、原作脚本、图片、存档、完整日志、个人路径或设备标识。插画另行管理。
 
+## 新增作品时，先补总 Skill
+
+`main` 是唯一维护入口。作品分支只有根目录的中文版 README 不同，正文直接取自总 Skill 的案例。图册 `artbook` 单独维护。
+
+1. 在 `skills/galgame-godot-port/references/` 新建案例，标题下放一行独立标记，例如 `<!-- case: sample -->`。标记是长期使用的分支名后缀。写一个玩家会遇到的问题、可直接使用的提问、复现步骤、证据与适用范围。相对链接使用普通 Markdown，指向随 Skill 安装的文件。
+2. 提炼可复用的方法，补进相应的通用指南。把新案例加入 `SKILL.md` 的作品表。在中英文首页各加一行，分别链接 `https://github.com/keshi77Y/galgame-godot-port/tree/case/sample` 和主分支的案例文件。作品特有的数值和素材说明留在案例内。
+3. 在仓库根目录运行 `python tools/case_branches.py` 检查目录与相对链接。这一步不联网。必要时用合成记录补充测试，确认单独安装总 Skill 也能找到新方法。
+4. 发布者将变更合入并推送 `main` 后，在干净的主分支运行 `python tools/case_branches.py --publish`。该命令会向 origin 发布作品分支，保留前一次提交。发现独立修改时先核对，禁止用强推抹去他人的工作。发布后用 `git diff --name-only origin/main origin/case/sample` 检查，正常只列出 `README.md`。
+
 ## Reporting in English
 
 Include the engine version, platform, starting state, shortest input sequence and the first observed difference. Share synthetic data only. Run the tests above and distinguish checks on fixtures from observations on hardware.

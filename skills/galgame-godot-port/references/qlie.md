@@ -1,4 +1,21 @@
-# 08　《近月 2 FV》给下一部作品留下什么
+# 《近月 2 FV》 · 隐藏的保存键为什么会让剧情前进？
+
+<!-- case: fv2 -->
+
+> 请用 $galgame-godot-port 参照《近月 2 FV》，跟踪工具栏收起前、中、后的三次点按。查明谁消费了输入，再在同一位置复测唤醒、保存与正常翻页。
+
+## 先复现误翻页
+
+在仓库根目录使用 Python 3.11 或更新版本运行。第一条检查 16 步操作和 3 个控件。第二条故意让一次轻点同时唤醒工具栏并推进剧情，预期返回 1。
+
+```sh
+python skills/galgame-godot-port/scripts/check_port.py
+python skills/galgame-godot-port/scripts/check_port.py --observed examples/mistap.json
+```
+
+对照[正常记录](../assets/observed.json)和[合成反例](https://github.com/keshi77Y/galgame-godot-port/blob/main/examples/mistap.json)，第 12 步的事件编号、历史长度都多了 1。回到实际项目时，先确认原作或用户约定的首次点击行为，再查按下和抬起分别交给了谁。修复后在相邻的正文区域也点一次，避免屏蔽正常输入。详见[操作检查](android.md)和[自动化验收](validation.md)。
+
+## 总内存与第一次进菜单的增量
 
 本页摘取既有 [QLiE 双端研究](https://github.com/keshi77Y/renpy-godot-porting-study)中的观察，用于设计后续验收。原测为 Android Alpha 1 的两套独立实现，采用 Ren’Py 8.6.2 和 Godot 4.8。核对了相同的 35,584 个剧情事件及 31,938 项媒体输入。下表沿用原报告各自的取样点，未重新测量。
 
