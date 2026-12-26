@@ -9,6 +9,10 @@
 3. 以角色槽位、层级、锚点、裁切、混合方式和时间参数重建画面。先用固定时间求值比对关键帧，再接入 AnimationPlayer 或 Tween。恢复过程中区分持续音轨与只响一次的提示。
 4. 存档记录逻辑状态、资源标识、局部时钟、解锁策略与格式版本。恢复时先回填状态再开放交互。摄像机和纹理节点从标识重建。对旧档迁移、损坏档、写入中断及重复加载分别设例。
 
+### 区分一次触发和持续播放
+
+给每次触发记录所属事件、播放实例和结束状态。每条音轨单独判定循环与停止条件，允许有依据的环境声跨页。连续两次使用同一素材也可能是两次独立触发。先等到尾端检查回绕，再重新进入并提前翻页，检查无后续指令时的残留。恢复旧档前，核对游标所属事件、有效范围与播完标记。详见[长音效复现](wanakuri-g1.md)。
+
 ## UI 与输入
 
 - 对交互控件检查焦点、锚点、可见性、层叠与 `mouse_filter`。在 `Control._gui_input` 中处理自定义命中并调用 `accept_event()`。正文推进优先走 `_unhandled_input`。若旧项目在 `_input` 或轮询中提前翻页，单独拦截控件可能来不及。[事件顺序](https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html) · [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)

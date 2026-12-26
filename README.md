@@ -25,6 +25,9 @@
 | [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
 | [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
 | [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
+| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-godot-port/references/wanakuri-g1.md) |
+| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-godot-port/references/wanakuri-g2.md) |
+| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-godot-port/references/wanakuri-g3.md) |
 
 <details>
 <summary>用合成样例试跑 · Python 3.11+</summary>

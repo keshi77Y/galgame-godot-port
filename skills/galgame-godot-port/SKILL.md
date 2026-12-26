@@ -36,6 +36,9 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 | [近月 2 FV](references/qlie.md) | 隐藏工具栏的点按归属、空快读、双端内存测量 |
 | [魔女的夜宴](references/sanoba.md) | 章内漏选项、结局覆盖、读档换线、人物运镜与增量复测 |
 | [橘光柠水随想曲](references/limelight.md) | 鉴赏中途闪图、差分残影、隐藏恢复、单 APK 高偏移读回 |
+| [WanaKuri G1](references/wanakuri-g1.md) | 音效回绕、跨页续播、同号重触发与旧档游标 |
+| [WanaKuri G2](references/wanakuri-g2.md) | 选项与 CG 首击恢复、全解锁浏览和自然收集隔离 |
+| [WanaKuri G3](references/wanakuri-g3.md) | 临界分数、变量干扰、片尾前后分流与累计已读的局限 |
 
 ## 收尾
 

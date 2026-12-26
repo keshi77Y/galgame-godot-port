@@ -25,6 +25,9 @@ Copy the entire [`galgame-godot-port` directory](skills/galgame-godot-port/) int
 | [Tsuki ni Yorisou Otome no Sahou 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | Why can tapping a hidden Save button advance the story? | [Input and memory](skills/galgame-godot-port/references/qlie.md) |
 | [Sanoba Witch](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | Why did 12 endings leave 561 rows unseen? | [Coverage and regression](skills/galgame-godot-port/references/sanoba.md) |
 | [LimeLight Lemonade Jam](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | How can a correct final frame hide a stale thumbnail? | [Frame traces and packaging](skills/galgame-godot-port/references/limelight.md) |
+| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | Why does an effect repeat and follow the next line? | [Audio and saves](skills/galgame-godot-port/references/wanakuri-g1.md) |
+| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | Why does the first tap after hiding the UI select a choice or skip a CG? | [Input and unlocks](skills/galgame-godot-port/references/wanakuri-g2.md) |
+| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | Which ending wins a tie, and how can we check both sides of the credits? | [Ending thresholds](skills/galgame-godot-port/references/wanakuri-g3.md) |
 
 <details>
 <summary>Try the synthetic checks with Python 3.11+</summary>
