@@ -2,13 +2,19 @@
 import subprocess
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from unittest.mock import patch
 
 from tools import case_branches as cases
 
 
 class CasePages(unittest.TestCase):
+    def test_windows_navigation_uses_url_separators(self):
+        win = PureWindowsPath("skills/galgame-godot-port")
+        with patch.object(cases, "SKILL", win):
+            page = cases.render(win / "references/sample.md", "# Sample")
+        self.assertIn("](skills/galgame-godot-port/SKILL.md)", page)
+
     def test_guides_are_available_without_switching_branches(self):
         for key, page in cases.pages().items():
             with self.subTest(key=key):

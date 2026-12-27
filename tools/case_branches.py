@@ -25,7 +25,7 @@ def render(path, text):
         return "](" + target + sep + anchor + ")"
 
     body = LINK.sub(rebase, MARK.sub("", text)).replace("\n\n\n", "\n\n")
-    return (f"[← 总 Skill 首页]({REPO}/tree/main)　·　[全部方法]({SKILL}/SKILL.md)"
+    return (f"[← 总 Skill 首页]({REPO}/tree/main)　·　[全部方法]({SKILL.as_posix()}/SKILL.md)"
             f"　·　[English]({REPO}/blob/main/README.en.md)\n\n" + body)
 
 
