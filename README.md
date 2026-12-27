@@ -1,57 +1,89 @@
-# Godot 视觉小说移植 Skill
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-godot-port/tree/main)　·　[全部方法](skills/galgame-godot-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-godot-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[阅读总 Skill](skills/galgame-godot-port/SKILL.md)　·　[下载完整主分支](https://github.com/keshi77Y/galgame-godot-port/archive/refs/heads/main.zip)　·　[八章图册](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
+# 《近月少女的礼仪》一代错题本 · 从跨句残留到重入静音
 
-用 Godot 移植视觉小说，从原作脚本和素材出发，接通剧情、分支与结局，再核对演出、存档和 Android 上的实际操作。
 
-**只需安装一次。** `main` 包含全部方法、作品案例、检查工具和合成样例。每个作品分支只换首页，方便你带着一个具体问题深入阅读。
+> 请用 $galgame-godot-port 从退场前一句顺读到下一次入场，再从退场后的存档读一次。找出第一个不一致的停句，检查立绘、说话人头像和入场音效。只对照这段和同类触发条件，保留没有验证的部分。
 
-## 从这里开始
+## 错题本 · 两端都对，中间仍能错
 
-将 [`galgame-godot-port`](skills/galgame-godot-port/) 整个目录放进个人的 `~/.agents/skills/` 或项目的 `.agents/skills/`，然后告诉 Codex 你的目标。
+这次移植中，一名角色退场时确实消失了，再次入场时也能正常出现。然而中间有连续 31 句把她以前的立绘带了回来。只验退场和入场两张截图会把整段判成通过。下面用虚构的访客、主持人和停句编号演示检查方法。
 
-> 请用 $galgame-godot-port 接手这个工程。先对照原作和当前构建，找到一条遗漏或走错的分支。从选择前存档进入，修复后验证两种选择和重启续读，列出还没测到的地方。
+| 停句 | 到达这句以前的事件 | 应当看到 | 容易漏掉的错误 |
+| --- | --- | --- | --- |
+| S1 | 访客在场 | 访客微笑，主持人正视前方 | 只记录图名，没区分角色槽 |
+| S2 | 访客退场完成，主持人开始说话 | 只有主持人，保留说话头像 | 为清除访客把整张画面重置 |
+| S3 | 没有换人指令 | 访客仍然不在 | 旧档重建时向前寻找最后一个非空图名 |
+| S4 | 同一槽先装入默认图，再切换为挥手 | 访客挥手 | 按文件名排序或只取了第一次赋值 |
 
-| 当前任务 | 总 Skill 中的做法 |
-| --- | --- |
-| 新作开工或接手旧版 | [确定移植范围](skills/galgame-godot-port/references/workflow.md) · [安排本轮工作](skills/galgame-godot-port/references/delivery.md) · [找出漏接内容](skills/galgame-godot-port/references/validation.md#scope) |
-| 接通剧情与演出 | [Godot 实现](skills/galgame-godot-port/references/engine.md) · [界面与运镜](skills/galgame-godot-port/references/ui.md) · [双引擎差异](skills/galgame-godot-port/references/differences.md) |
-| 在 Android 上交付 | [触控与返回](skills/galgame-godot-port/references/android.md) · [性能测量](skills/galgame-godot-port/references/performance.md) · [验收方法](skills/galgame-godot-port/references/validation.md) · [检查表](skills/galgame-godot-port/assets/checklist.csv) |
+**先问清除发生在哪里。** 退场动作开始、角色完全离屏、资源清空和对话停句可能分属不同指令。按原作实际执行顺序把事件分给停句。在本作中，文本行后的同一指令块也会影响正在显示的这句话。用另一处有相同语法的场景确认这个规则再批量应用。
 
-## 按作品深入
+在[合成记录](skills/galgame-godot-port/assets/stage.json)的副本里，将 `resume` 的第一帧改成下列内容，保留顺读记录。
 
-《妻中蜜》三作使用 AliceHub 原生兼容运行时。评估 Godot 重建或复核已有版本时，可先看[路线选择与对照方法](skills/galgame-godot-port/references/native-runtime.md)。
-
-| 作品分支 | 从一个问题入手 | 在主分支阅读 |
-| --- | --- | --- |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g1) | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-godot-port/references/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g2) | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-godot-port/references/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-godot-port/references/tsumamigui-g3.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g1) | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-godot-port/references/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g2) | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-godot-port/references/kasumi-g2.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 为什么正常读有音乐，重新进入却静音？ | [错题本、跨句退场与四种入口复测](skills/galgame-godot-port/references/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
-| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-godot-port/references/wanakuri-g1.md) |
-| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-godot-port/references/wanakuri-g2.md) |
-| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-godot-port/references/wanakuri-g3.md) |
-
-<details>
-<summary>用合成样例试跑 · Python 3.11+</summary>
-
-在仓库根目录运行，无需原作、手机或 Godot。
-
-```sh
-python skills/galgame-godot-port/scripts/check_port.py
-python skills/galgame-godot-port/scripts/check_native.py
-python skills/galgame-godot-port/scripts/check_gallery.py
+```json
+{"at":"s3","visible":{"speaker":"host-talk","left":"guest-smile"}}
 ```
 
-三项都应返回 0。若要练习排查失败，打开上面的作品案例。样例只验证检查工具，实际工程仍需独立采集记录。
+从安装后的 Skill 根目录运行 `python scripts/check_stage.py 记录副本.json`。检查器应以状态 1 退出，定位到 `resume / s3 / left`，预期为空，实际仍有访客。运行 `python scripts/check_stage.py` 可核对未修改的样例。这个读档反例是人为构造的，和本作已观察到的跨句残留要分开记录。
 
-</details>
+## 同一类问题，换一个入口再查
 
-[贡献与新增作品](CONTRIBUTING.md)　·　[Ren’Py 版](https://github.com/keshi77Y/galgame-renpy-port)　·　[跨版本回归](https://github.com/keshi77Y/zetesis-logon)　·　[图册 PDF](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/VN-Porting-Illustrated.pdf)
+- **立绘对了，头像却变了。** 有的头像由在场人物的衣服、姿势与表情组合而成，有的由脚本单独指定。先记录实际依赖，再按“篇章、原行、槽位”交叉核对。两批改动可以不改同一个字段，却影响同一句的显示。复测同槽派生、不同槽同句、显式头像各一例。
+- **新图在终点正确，转场中还是旧图。** 查停句状态和前置动作引用的资源。旧资源可能同时写在动作命令和静态层里。替换时保留顺序、坐标偏移、层级和原有音效。用前一帧、动作中段和下一句区分旧图残留与预期遮挡。
+- **顺读到尾声，回顾测试却报告退不出去。** 一次实际失败来自测试器在回顾入口读取了仅共通线才有的分支字段。记录首次异常和当时的模式。回顾按入口、首句、末句、退出目标页和存档限制判定。修正测试后只重跑受影响的入口，保留失败原因，不把修测试报成修游戏。
+- **正文齐了，误报移植收尾。** 逐行收录、正常可达、仅旧档可达和画面复原分别记账。先把原文标记的真实用途查清，不能把一个标记直接当成整段删文规则。鉴赏按可用格、差分和实际解锁分别统计。回顾与剧情回放各自验证。
 
-原创文档、工具与合成记录采用 [MIT 许可](LICENSE)。图册与插画单独管理。主分支和作品分支均不提供游戏包、原作素材或私人设备记录。
+## 反例 · 把两个检查安排在同一帧
+
+一次退场实测中，测试器先在人物仍在移动时要求到达终点。改成等动作结束再检查，又把已经播完的短音效当成没有起播。两次都把采样时机的问题算到了游戏头上。
+
+把断言挂回各自的事件。音效发令后记通道和起播，动作中段记位置与时钟，动作结束再查可见性。读取 JSON 时把确认为整数的句序号规范化后再拼键，避免同一位置因 `7` 和 `7.0` 查到不同记录。若一处失败，确认其余位置没有依赖这次失败的状态后再复用证据，复测记录要能指出替换了哪一条。
+
+另一次核对里，有些篇章只改了两句之间的转场数据。仅按正文文件摘要挑复测范围会漏掉这些修复。前面插入白场后，分段序号也会改变。用原指令位置、分支与执行顺序定位旧片段，对已合并的清空事件检查整个对应时间窗。
+
+## 反例 · 三组画面都被模型报成缺字
+
+我们用本机视觉模型比较了三组修复前后的画面。模型三次都给出高置信度的“缺字”提示，但逐句核对新版截图后，三句对白均与中文文本相符。三组都有角色图层变化，半透明对话框下的像素也会变。仅凭差异面积，无法确定变的是字还是字后面的背景。
+
+先确认两图来自同一句、同一分支和可比的停顿时刻，再用文字记录核对显示内容，用场景树核对被清空的槽位。保留模型告警与复核结论两栏，避免把模型给出的类别直接写成待修缺陷。这个小样本无法衡量模型的总体准确率。
+
+## 反例 · 每条路线都能走到片尾，仍缺几千句
+
+一版报告强调四线都通到了结局。当时正文仅接入 33,153 / 41,881 句，差 8,728 句。进入一篇只证明入口可用。遇到含义未确认的存档控制区间，先分别查正文、图层和存档行为。缺译、缺资源、转换器跳过、尚未验证和原作本身不可达要分开列出。节选版在入口处写清缺口。
+
+在修单张图之前，按所有原始调用建立清单。一次协作里，244 个资源键对应 342 条调用。追踪器给出 316 条可合并候选、18 条待核和 8 条隐藏调用。三类合计才是调用总数。先用已接图验证首末停句与下次同槽赋值，再按格合并，同格多张只核对一次旧基线。篇末标号 0 单列，否则排序会把第一条显示命令插到最后一行。二次应用应无新增，遇到冲突不留下半份变更。最后从前一句顺进复验，单独记录首次显示、实际登记与重启保持。
+
+## 反例 · 多加一层图，重新进场却没了音乐
+
+> 从同一选择分别顺读和重新进入，演出开关各测一次。记录第一句之前的事件、音乐游标和能看到的图层。找出哪条路径最先漏发或重复发出事件。
+
+瑞穗线有一处选择。正常接续时上篇的音乐还在播，玩家在已读场景的跳过提示中选择继续阅读时，原来的声道已经停下。转换器在首句的初始化和音乐之间补入一条图层事件，正文分段跟着移动了，重入和顺读仍沿用旧切点。
+
+| 入口 | 演出开启时的旧结果 | 演出关闭时的旧结果 | 验收条件 |
+| --- | --- | --- | --- |
+| 顺读 | 音乐延续 | 同曲重新起播 | 保留旧游标，没有第二次起播 |
+| 提示后重入 | 首句缺音乐，转场少一层 | 音乐起播 | 播放一次，转场初始层与正文一致 |
+
+把初始化区间从 `[0,2)` 改到 `[0,3)`，同时移动跳过初始化的起点，补回重入画面的初始状态。复测时先用空声道区分“有无新起播”，再带着正在播的音乐验证游标连续。此处桌面候选直接实测了前一种。其他作品应从原指令定位切点，不能套用数字 3。用[四组派发检查](skills/galgame-godot-port/references/validation.md#同一分支有两种进入方式)检查抽取的轨迹。
+
+## 反例 · 片头倒计时走完，电影从未播放
+
+旧版用片头曲计时，手机能进入下一篇，画面却一直是进度页。定位时沿“脚本参数 → 文件名解析 → 实际资源 → 播放节点”逐步核对。两部文件名相近的电影时长不同，用代用曲时长选片会选错。首次播放和看过后的跳过权限也不同。
+
+1. 从上篇最后一句顺进。记录真实视频纹理尺寸、两处不同时间的帧、播放游标和音轨数，排除背景音乐与影片声音叠播。
+2. 分别验证首播点按、看过后跳过、自然播放结束。核对接续篇及第一句。只从下篇读档会绕开入口。
+3. 插曲另查。原作将多组内嵌图片按时间合成，同名资源还被后加载的版本覆盖。按覆盖表取源，核对局部时间、层级、循环和尾奏事件。半透明差分各自淡出淡入会让背景透过脸部。复测中间帧，按预乘颜色和透明度分别插值，检查眼周接缝。
+
+## 反例 · 声道还有声音，究竟是哪一条？
+
+漏停短音效时，慢速阅读可能正好等到自然结束。用短间隔和普通阅读各走一次，记录前一停句、停止指令时刻、淡出中段和结束后的资源键、游标与增益。本作有一处停止后紧接着在同声道播放新音效。只断言声道静音会误杀新音。遇到同名重播，再加播放实例序号。
+
+## 反例 · 所有篇都在，仍然可能漏选项
+
+从原作选择标签、目标和变量增量独立建立预期。检查未达阈值时的自动分支、恰好达标时的手选、同票优先顺序，以及追加篇局部变量的设置与四处读取。回看历史，退到选择前，改走另一项。核对选项是否重现、旧分支是否从历史消失、下一句和后续判断是否都已切换。累计已读可以保留。
+
+统计时分开列出原脚本行、正常可达行和仅旧档保留行。按原引擎的实际跳出点确认尾部是否执行。对带读音的标记保留主字，本次扫描中 171 处表面差异由此消失。再核对正文、姓名、选项、标题用字和语音键。能载入语音只证明文件可读，听感及台词对应仍需抽听。
+
+## 可以迁移到其他作品的部分
+
+按[运行端的跨句状态规则](skills/galgame-godot-port/references/engine.md#stage-state)确定边界，用[独立采集的停句记录](skills/galgame-godot-port/references/validation.md#stage-trace)批量找首个分歧。在同一分支上复现后，另选一个不同入口做最小复测。原作事件语法、同句时序、可见性判定和解锁规则必须重新核对。这里的图层和音频检查以 Godot 4.8 桌面候选为主。Android 另测了旧档、两处选择回退、已读跳过及片头自然接续，覆盖范围限于所走路径。
