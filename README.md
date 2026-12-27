@@ -1,57 +1,26 @@
-# Godot 视觉小说移植 Skill
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-godot-port/tree/main)　·　[全部方法](skills\galgame-godot-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-godot-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[阅读总 Skill](skills/galgame-godot-port/SKILL.md)　·　[下载完整主分支](https://github.com/keshi77Y/galgame-godot-port/archive/refs/heads/main.zip)　·　[八章图册](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
+# 《人妻♪かすみさん》第一部 · 片尾曲明明在响，为什么少了前奏
 
-用 Godot 移植视觉小说，从原作脚本和素材出发，接通剧情、分支与结局，再核对演出、存档和 Android 上的实际操作。
 
-**只需安装一次。** `main` 包含全部方法、作品案例、检查工具和合成样例。每个作品分支只换首页，方便你带着一个具体问题深入阅读。
+> 请用 $galgame-godot-port 查一次同曲进片尾。先对照原指令，再分别记录旧段末尾和片尾首帧后的播放位置。保留一个换曲对照，判断是续播、从头播还是根本没有起播。
 
-## 从这里开始
+## 先看停止和播放之间发生了什么
 
-将 [`galgame-godot-port`](skills/galgame-godot-port/) 整个目录放进个人的 `~/.agents/skills/` 或项目的 `.agents/skills/`，然后告诉 Codex 你的目标。
+原脚本在片尾前停止音乐，随后从头播放。同一批事件可能在一次刷新前执行完。只比较刷新前后的资源名，会把这次重启合并掉。标题、声音、音轨编号都对，玩家却错过前奏。
 
-> 请用 $galgame-godot-port 接手这个工程。先对照原作和当前构建，找到一条遗漏或走错的分支。从选择前存档进入，修复后验证两种选择和重启续读，列出还没测到的地方。
+1. 选一处同曲片尾和一处换曲片尾。保留进入末章的返回栈，检查是否真的到达片尾指令。单独播放影片无法触发场景交接。
+2. 把旧曲推进到明显远离起点和循环边界的位置。记录停止、播放、刷新顺序，等播放器产生音频后读游标。进入片尾，再取一次实际曲目、播放状态和游标。采样窗口应覆盖设备缓冲时间。
+3. 对明确要求重启的边界发一次播放请求。普通翻页仍沿用续播逻辑。再做一次界面重绘，确认没有每帧从零开始。读档恢复另按存储的播放位置检查。
 
-| 当前任务 | 总 Skill 中的做法 |
-| --- | --- |
-| 新作开工或接手旧版 | [确定移植范围](skills/galgame-godot-port/references/workflow.md) · [安排本轮工作](skills/galgame-godot-port/references/delivery.md) · [找出漏接内容](skills/galgame-godot-port/references/validation.md#scope) |
-| 接通剧情与演出 | [Godot 实现](skills/galgame-godot-port/references/engine.md) · [界面与运镜](skills/galgame-godot-port/references/ui.md) · [双引擎差异](skills/galgame-godot-port/references/differences.md) |
-| 在 Android 上交付 | [触控与返回](skills/galgame-godot-port/references/android.md) · [性能测量](skills/galgame-godot-port/references/performance.md) · [验收方法](skills/galgame-godot-port/references/validation.md) · [检查表](skills/galgame-godot-port/assets/checklist.csv) |
+**合成反例**　旧曲在 6500 毫秒，同曲进入片尾后测得 6650 毫秒，声音不断但重启失败。若游标为零且播放器已停，也要报错。见[记录字段与检查工具](skills/galgame-godot-port/references/validation.md#transition-checks)。
 
-## 按作品深入
+**实测边界**　Godot 4.8 Windows 从签名 APK 的导出资源运行，构造末章返回位置，检查五处同曲和一处换曲。旧曲从约八秒进入片尾后均回到一秒内，播放器处于播放状态。使用虚拟音频输出。手机混音、听感、自然结束等待与全路线仍需独立证据。
 
-《妻中蜜》三作使用 AliceHub 原生兼容运行时。评估 Godot 重建或复核已有版本时，可先看[路线选择与对照方法](skills/galgame-godot-port/references/native-runtime.md)。
+## 同一段回放的译文也可能不同
 
-| 作品分支 | 从一个问题入手 | 在主分支阅读 |
-| --- | --- | --- |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g1) | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-godot-port/references/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g2) | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-godot-port/references/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-godot-port/references/tsumamigui-g3.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g1) | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-godot-port/references/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g2) | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-godot-port/references/kasumi-g2.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 角色已经退场，为什么隔几句又出现？ | [错题本与读档反例](skills/galgame-godot-port/references/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
-| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-godot-port/references/wanakuri-g1.md) |
-| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-godot-port/references/wanakuri-g2.md) |
-| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-godot-port/references/wanakuri-g3.md) |
+一条译文中的人物只在回放前半句出现，正文与回放后半句相似。先按源位置和补丁版本对齐两句，分别核对说话人和语音，再决定哪一处需要另译。补丁适配应同时检查修订号、预期旧值、待补位置是否仍为空。用新版补丁已有译文做负对照，避免覆盖。另记人工意译与未闭合引号候选，字库覆盖不能替代语义复核。
 
-<details>
-<summary>用合成样例试跑 · Python 3.11+</summary>
+## 表情与头像分别取样
 
-在仓库根目录运行，无需原作、手机或 Godot。
-
-```sh
-python skills/galgame-godot-port/scripts/check_port.py
-python skills/galgame-godot-port/scripts/check_native.py
-python skills/galgame-godot-port/scripts/check_gallery.py
-```
-
-三项都应返回 0。若要练习排查失败，打开上面的作品案例。样例只验证检查工具，实际工程仍需独立采集记录。
-
-</details>
-
-[贡献与新增作品](CONTRIBUTING.md)　·　[Ren’Py 版](https://github.com/keshi77Y/galgame-renpy-port)　·　[跨版本回归](https://github.com/keshi77Y/zetesis-logon)　·　[图册 PDF](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/VN-Porting-Illustrated.pdf)
-
-原创文档、工具与合成记录采用 [MIT 许可](LICENSE)。图册与插画单独管理。主分支和作品分支均不提供游戏包、原作素材或私人设备记录。
+一段闭眼到睁眼的录屏同时改变嘴型，并出现点阵过渡。要判断是否周期眨眼，需在同一句静置并观察重复。头像有独立差分和边框，回退前后分别对照主立绘与头像，记录过渡中帧和稳定帧。详见[画面与交互](skills/galgame-godot-port/references/ui.md)。
