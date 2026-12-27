@@ -43,7 +43,7 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 | [妻中蜜3 · 原生对照](references/tsumamigui-g3.md) | 兼容分支、两套脚本、原声听译与缺文披露 |
 | [人妻♪かすみさん 第一部](references/kasumi-g1.md) | 同曲进入片尾的播放游标、回放译文错位与独立头像 |
 | [人妻♪かすみさん 第二部](references/kasumi-g2.md) | 长段撤销与跨选项回退、普通收集、无入口脚本 |
-| [近月一代 · 错题本](references/moon1.md) | 退场后跨句残留、读档复现、立绘与头像联动、回顾误判 |
+| [近月一代 · 错题本](references/moon1.md) | 跨句残留、插入图层后重入漏播、片头占位、同声道换音、分支回退。用 `scripts/check_entry.py` 对照顺读和重入的演出开关组合。 |
 | [近月 2 FV](references/qlie.md) | 隐藏工具栏的点按归属、空快读、双端内存测量 |
 | [魔女的夜宴](references/sanoba.md) | 章内漏选项、结局覆盖、读档换线、人物运镜与增量复测 |
 | [橘光柠水随想曲](references/limelight.md) | 鉴赏中途闪图、差分残影、隐藏恢复、单 APK 高偏移读回 |

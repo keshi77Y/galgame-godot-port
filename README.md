@@ -29,7 +29,7 @@
 | [妻中蜜3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-godot-port/references/tsumamigui-g3.md) |
 | [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g1) | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-godot-port/references/kasumi-g1.md) |
 | [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g2) | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-godot-port/references/kasumi-g2.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 角色已经退场，为什么隔几句又出现？ | [错题本与读档反例](skills/galgame-godot-port/references/moon1.md) |
+| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 为什么正常读有音乐，重新进入却静音？ | [错题本、跨句退场与四种入口复测](skills/galgame-godot-port/references/moon1.md) |
 | [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
 | [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
 | [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
