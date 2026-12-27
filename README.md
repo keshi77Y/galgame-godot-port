@@ -1,57 +1,27 @@
-# Godot 视觉小说移植 Skill
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-godot-port/tree/main)　·　[全部方法](skills\galgame-godot-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-godot-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[阅读总 Skill](skills/galgame-godot-port/SKILL.md)　·　[下载完整主分支](https://github.com/keshi77Y/galgame-godot-port/archive/refs/heads/main.zip)　·　[八章图册](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
+# 《人妻♪かすみさん》第二部 · 退回一页后，为什么再也回不到上个选项
 
-用 Godot 移植视觉小说，从原作脚本和素材出发，接通剧情、分支与结局，再核对演出、存档和 Android 上的实际操作。
 
-**只需安装一次。** `main` 包含全部方法、作品案例、检查工具和合成样例。每个作品分支只换首页，方便你带着一个具体问题深入阅读。
+> 请用 $galgame-godot-port 找两个间隔超过历史容量的选项。读旧测试档，经过第一个选择，在第二个选择后退一页，再返回上个选择改走另一条路。比较脚本位置、变量和真正进入的分支。
 
-## 从这里开始
+## 短路线掩盖了什么
 
-将 [`galgame-godot-port`](skills/galgame-godot-port/) 整个目录放进个人的 `~/.agents/skills/` 或项目的 `.agents/skills/`，然后告诉 Codex 你的目标。
+适配栏提供逐页回退，菜单另有返回上一个选择。两者的单位不同。普通历史满了会丢弃最早的页面，较远的选项只能靠独立保存的位置与状态找回。在第二个选项提交答案时替换这份状态，随后逐页撤销，界面虽退回选项，旧选择的记录却可能已经消失。
 
-> 请用 $galgame-godot-port 接手这个工程。先对照原作和当前构建，找到一条遗漏或走错的分支。从选择前存档进入，修复后验证两种选择和重启续读，列出还没测到的地方。
+| 操作 | 应记录的证据 | 可暴露的问题 |
+|---|---|---|
+| 在 A 选择前取样，选一条路线 | A 的位置、返回栈、分支变量摘要 | 只保存了已执行选择后的状态 |
+| 前进超过历史容量，在 B 提交 | A 与 B 的实际间隔、历史深度、B 的目标 | 短段里 A 仍可从普通历史找到 |
+| 从下一页退一页 | 回到 B，上一选择指向 A，按钮可用 | 旧选择被 B 覆盖或指向自身 |
+| 返回 A，改选另一项 | A 的状态与初始摘要相同，实际到达另一目标 | 画面恢复，分支变量却残留 |
 
-| 当前任务 | 总 Skill 中的做法 |
-| --- | --- |
-| 新作开工或接手旧版 | [确定移植范围](skills/galgame-godot-port/references/workflow.md) · [安排本轮工作](skills/galgame-godot-port/references/delivery.md) · [找出漏接内容](skills/galgame-godot-port/references/validation.md#scope) |
-| 接通剧情与演出 | [Godot 实现](skills/galgame-godot-port/references/engine.md) · [界面与运镜](skills/galgame-godot-port/references/ui.md) · [双引擎差异](skills/galgame-godot-port/references/differences.md) |
-| 在 Android 上交付 | [触控与返回](skills/galgame-godot-port/references/android.md) · [性能测量](skills/galgame-godot-port/references/performance.md) · [验收方法](skills/galgame-godot-port/references/validation.md) · [检查表](skills/galgame-godot-port/assets/checklist.csv) |
+实现时把本次选择覆盖的那一层旧记录随撤销信息保存。恢复 B 的同时恢复此前指向 A 的记录。避免快照递归包含完整历史。切换存档或回放时检查旧会话记录是否仍然适用。再用短段与刚好达到容量的样本检查普通撤销。长段的合成数据见[记录与工具](skills/galgame-godot-port/references/validation.md#transition-checks)。
 
-## 按作品深入
+**实测边界**　Godot 4.8 Windows，隔离目录内从旧测试档起步。两选择相隔约 410 页，普通历史上限 128。早期测试验证过退回位置与状态，修复后在签名包导出的脚本上再次走到 B、退页、回到 A 并进入另一个目标。只承诺本例所需的一层保存。桌面调用动作无法验证手机上的手指命中，触屏首次未响应须另测。
 
-《妻中蜜》三作使用 AliceHub 原生兼容运行时。评估 Godot 重建或复核已有版本时，可先看[路线选择与对照方法](skills/galgame-godot-port/references/native-runtime.md)。
+## 选择点和鉴赏页都要防止误判
 
-| 作品分支 | 从一个问题入手 | 在主分支阅读 |
-| --- | --- | --- |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g1) | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-godot-port/references/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g2) | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-godot-port/references/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-godot-port/references/tsumamigui-g3.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g1) | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-godot-port/references/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-godot-port/tree/case/kasumi-g2) | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-godot-port/references/kasumi-g2.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 角色已经退场，为什么隔几句又出现？ | [错题本与读档反例](skills/galgame-godot-port/references/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
-| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-godot-port/references/wanakuri-g1.md) |
-| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-godot-port/references/wanakuri-g2.md) |
-| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-godot-port/references/wanakuri-g3.md) |
-
-<details>
-<summary>用合成样例试跑 · Python 3.11+</summary>
-
-在仓库根目录运行，无需原作、手机或 Godot。
-
-```sh
-python skills/galgame-godot-port/scripts/check_port.py
-python skills/galgame-godot-port/scripts/check_native.py
-python skills/galgame-godot-port/scripts/check_gallery.py
-```
-
-三项都应返回 0。若要练习排查失败，打开上面的作品案例。样例只验证检查工具，实际工程仍需独立采集记录。
-
-</details>
-
-[贡献与新增作品](CONTRIBUTING.md)　·　[Ren’Py 版](https://github.com/keshi77Y/galgame-renpy-port)　·　[跨版本回归](https://github.com/keshi77Y/zetesis-logon)　·　[图册 PDF](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/VN-Porting-Illustrated.pdf)
-
-原创文档、工具与合成记录采用 [MIT 许可](LICENSE)。图册与插画单独管理。主分支和作品分支均不提供游戏包、原作素材或私人设备记录。
+- 先用空白普通进度，记录自然收集位。打开全解锁浏览、切回、重启，对照普通进度。再从主线触发一个新事件，确认普通进度仍可增长。只看亮起的格子无法确认来源。
+- 本例有一段保留脚本可做版面检查，尚未找到正常入口。将它单列在脚本清单，不计入主线或菜单回放的可达数量。详见[覆盖核对](skills/galgame-godot-port/references/validation.md#scope)。
+- 在宽屏留边放入口时，记录可见内容矩形、触控坐标与返回后的界面。再在无留边的比例测试替代位置，确认打开和关闭不会穿透到标题。见[触控与返回](skills/galgame-godot-port/references/android.md)。
