@@ -1,55 +1,38 @@
-# Godot 视觉小说移植 Skill
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-godot-port/tree/main)　·　[全部方法](skills\galgame-godot-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-godot-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[阅读总 Skill](skills/galgame-godot-port/SKILL.md)　·　[下载完整主分支](https://github.com/keshi77Y/galgame-godot-port/archive/refs/heads/main.zip)　·　[八章图册](https://github.com/keshi77Y/galgame-godot-port/tree/artbook)
+# 《ずっと好きだったお好み焼き屋のオバちゃん》 · 四分到底进哪个结局
 
-用 Godot 移植视觉小说，从原作脚本和素材出发，接通剧情、分支与结局，再核对演出、存档和 Android 上的实际操作。
 
-**只需安装一次。** `main` 包含全部方法、作品案例、检查工具和合成样例。每个作品分支只换首页，方便你带着一个具体问题深入阅读。
+> 请用 $galgame-godot-port 给结局判断设计最少的原作对照。先列出临界分数的全部走法，再挑只差一题的样本。把片尾前、片尾后、直接观察和推断分栏，检查累计已读能否证明本次执行顺序。
 
-## 从这里开始
+## 先找最容易误判的走法
 
-将 [`galgame-godot-port`](skills/galgame-godot-port/) 整个目录放进个人的 `~/.agents/skills/` 或项目的 `.agents/skills/`，然后告诉 Codex 你的目标。
+本作有七次二选一，每次命中指定选项加一分。只看正文无法得知加分、跳转和片尾后的调用。沿控制流分别记录每题前后的分数、其他变量和下一段。分数由事件推算，原版界面没有显示分值。
 
-> 请用 $galgame-godot-port 接手这个工程。先对照原作和当前构建，找到一条遗漏或走错的分支。从选择前存档进入，修复后验证两种选择和重启续读，列出还没测到的地方。
+七题共有 128 种组合，恰好四分就占 35 种。若把“大于等于四”写成“大于四”，全对和全错仍然能通过。还要排除“只有等于四才进甲”的解释。用下面的合成例子可以先算出应当重点检查的范围。
 
-| 当前任务 | 总 Skill 中的做法 |
-| --- | --- |
-| 新作开工或接手旧版 | [确定移植范围](skills/galgame-godot-port/references/workflow.md) · [安排本轮工作](skills/galgame-godot-port/references/delivery.md) · [找出漏接内容](skills/galgame-godot-port/references/validation.md#scope) |
-| 接通剧情与演出 | [Godot 实现](skills/galgame-godot-port/references/engine.md) · [界面与运镜](skills/galgame-godot-port/references/ui.md) · [双引擎差异](skills/galgame-godot-port/references/differences.md) |
-| 在 Android 上交付 | [触控与返回](skills/galgame-godot-port/references/android.md) · [性能测量](skills/galgame-godot-port/references/performance.md) · [验收方法](skills/galgame-godot-port/references/validation.md) · [检查表](skills/galgame-godot-port/assets/checklist.csv) |
+```python
+from itertools import product
+from collections import Counter
 
-## 按作品深入
-
-《妻中蜜》三作使用 AliceHub 原生兼容运行时。评估 Godot 重建或复核已有版本时，可先看[路线选择与对照方法](skills/galgame-godot-port/references/native-runtime.md)。
-
-| 作品分支 | 从一个问题入手 | 在主分支阅读 |
-| --- | --- | --- |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g1) | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-godot-port/references/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g2) | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-godot-port/references/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-godot-port/references/tsumamigui-g3.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | 角色已经退场，为什么隔几句又出现？ | [错题本与读档反例](skills/galgame-godot-port/references/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-godot-port/references/qlie.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-godot-port/references/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-godot-port/tree/case/limelight) | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-godot-port/references/limelight.md) |
-| [WanaKuri G1](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g1) | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-godot-port/references/wanakuri-g1.md) |
-| [WanaKuri G2](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g2) | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-godot-port/references/wanakuri-g2.md) |
-| [WanaKuri G3](https://github.com/keshi77Y/galgame-godot-port/tree/case/wanakuri-g3) | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-godot-port/references/wanakuri-g3.md) |
-
-<details>
-<summary>用合成样例试跑 · Python 3.11+</summary>
-
-在仓库根目录运行，无需原作、手机或 Godot。
-
-```sh
-python skills/galgame-godot-port/scripts/check_port.py
-python skills/galgame-godot-port/scripts/check_native.py
-python skills/galgame-godot-port/scripts/check_gallery.py
+scores = Counter(map(sum, product((0, 1), repeat=7)))
+for label, test in [('>=', lambda s: s >= 4), ('>', lambda s: s > 4), ('==', lambda s: s == 4)]:
+    print(label, sum(n for s, n in scores.items() if test(s)))
+# >= 64, > 29, == 35
 ```
 
-三项都应返回 0。若要练习排查失败，打开上面的作品案例。样例只验证检查工具，实际工程仍需独立采集记录。
+## 把片尾两侧拆开
 
-</details>
+下表用甲、乙代称两组结局。以四分那一轮为基准，只改变指定的一题。
 
-[贡献与新增作品](CONTRIBUTING.md)　·　[Ren’Py 版](https://github.com/keshi77Y/galgame-renpy-port)　·　[跨版本回归](https://github.com/keshi77Y/zetesis-logon)　·　[图册 PDF](https://raw.githubusercontent.com/keshi77Y/galgame-godot-port/artbook/VN-Porting-Illustrated.pdf)
+| 原作样本 | 改动 | 片尾前 | 片尾后 | 证据限制 |
+|---|---|---|---|---|
+| 四分 | 基准 | 甲 | 甲 | 对照本轮新增的已读调用 |
+| 三分 | 第六题 | 乙 | 乙 | 这一题还会改变另一变量，单独使用有干扰 |
+| 五分 | 第七题 | 甲，推断 | 甲，实见 | 两组旧标记都已存在，片尾后用唯一匹配的首句辨认 |
 
-原创文档、工具与合成记录采用 [MIT 许可](LICENSE)。图册与插画单独管理。主分支和作品分支均不提供游戏包、原作素材或私人设备记录。
+五分这一轮能排除片尾后“仅等于四”的解释。片尾前没有取得本轮独有的执行记录，只能根据两处条件一致推断。若要补证，可在独立测试环境从同一干净基线重放，直接对照片尾前的可辨认画面或台词，保护玩家原档。
+
+Godot 4.8 加速执行走过 128 种组合，两组各 64 次。这个结果描述移植版的可达性。原作只核过上表三组，不能把加速运行计入原作或手机实测。移植版还应在最后两题前存档，冷启动读回后换支，检查另一变量、片尾和后日谈是否一起正确恢复。
+
+[覆盖与证据](skills/galgame-godot-port/references/validation.md) · [双端对照](skills/galgame-godot-port/references/differences.md) · [回到 Skill](skills/galgame-godot-port/SKILL.md)
