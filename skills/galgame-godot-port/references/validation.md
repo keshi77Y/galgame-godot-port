@@ -117,3 +117,22 @@ python scripts/check_ui.py before.png after.png --box 310 535 1170 658
 ### 自然解锁与全开档污染
 
 先用未购买的普通档检查进入独立鉴赏再返回是否写入进度，再用满足条件的普通档检查扣款后、重启后和再进店的状态。运行 `python scripts/check_native.py` 试跑合成记录。只适用于购买立即解锁的一次性商品，其他规则应重新定义预期。见[数据格式和限制](native-runtime.md)。
+
+<a id="transition-checks"></a>
+### 同一资源、同一画面下的状态变化
+
+从 Skill 根目录执行 `python scripts/check_boundaries.py` 试跑四个合成样例。传入一个 UTF-8 JSON 文件可检查单条记录。退出码 0 表示所给字段满足规则，1 表示观测不符，2 表示格式或实验条件不足。工具不采样、不访问设备。应先从原指令或适配约定独立确定预期。
+
+**同曲重启**　仅用于已经确认要求从头播放的场景。两个轨道名必须相同。旧游标应远离循环边界，实际播放时在允许窗口内取第二次样。一次读数无法证明声音持续播放，另取后续样本确认游标递增。见[片尾案例](kasumi-g1.md)。
+
+```json
+{"kind":"credits","before_track":"theme","after_track":"theme","before_ms":6500,"after_ms":140,"limit_ms":750,"playing":true}
+```
+
+**跨长段回退**　仅用于两次选项的间隔大于页面历史容量的场景。先实际提交第二个选项，从下一页撤销。记录此时的位置、上一选择和入口可用性。再回到第一次选择，对照原先记录的相关变量与栈摘要，改选后核对独立预期的目标。不要把时间戳和累计已读纳入应撤销的局部变量。见[回退案例](kasumi-g2.md)。
+
+```json
+{"kind":"rewind","pages":13,"capacity":8,"first":"A","second":"B","undo":"B","prior":"A","enabled":true,"restored":"A","expected_state":"clean","actual_state":"clean","expected_target":"west","actual_target":"west"}
+```
+
+**封包后复验**　记录整包摘要、证书、导出配置、载荷与工具版本。能安全回读时，从成品提取已编译脚本、场景重映射和必要资源，加入独立测试入口，隔离用户目录。禁止用工作区源码覆盖导出脚本。将回读结果与同视口、同阶段预览比较。分别记录桌面回读、包体验证和 Android 实机复测。原生插件、系统返回、音频焦点和真实触控仍需在目标设备检查。
