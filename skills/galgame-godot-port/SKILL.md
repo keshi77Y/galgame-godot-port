@@ -23,6 +23,7 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 
 | 任务 | 先做什么 |
 | --- | --- |
+| [原生兼容与重建评估](references/native-runtime.md) | 对比实际运行的分支和目标平台，以同一条可复现路径判断差异，核对两套存档与升级。 |
 | [首次适配](references/workflow.md) | 选择能暴露分支、等待、画面变化和读档问题的原作片段。分开记录观察、批准的适配和待查假设。 |
 | [Godot 运行端](references/engine.md) | 对照事件顺序、场景树、信号、输入消费和过期异步回调，定位第一次分歧。 |
 | [双端对照](references/differences.md) | 对齐素材、时间点与操作。两端一致仍要回查原作。把作品特有规则留在适配层。 |
@@ -37,6 +38,9 @@ description: 将获得授权的 GAL、ADV 或视觉小说移植到 Godot。用�
 
 | 案例 | 重点验证 |
 | --- | --- |
+| [妻中蜜1 · 原生对照](references/tsumamigui-g1.md) | 空卷号、主画面误用、结局查表与片头误判 |
+| [妻中蜜2 · 原生对照](references/tsumamigui-g2.md) | 事件位写入、全开隔离、字体裁切与恢复坐标 |
+| [妻中蜜3 · 原生对照](references/tsumamigui-g3.md) | 兼容分支、两套脚本、原声听译与缺文披露 |
 | [近月一代 · 错题本](references/moon1.md) | 退场后跨句残留、读档复现、立绘与头像联动、回顾误判 |
 | [近月 2 FV](references/qlie.md) | 隐藏工具栏的点按归属、空快读、双端内存测量 |
 | [魔女的夜宴](references/sanoba.md) | 章内漏选项、结局覆盖、读档换线、人物运镜与增量复测 |

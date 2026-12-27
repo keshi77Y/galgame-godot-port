@@ -20,8 +20,13 @@ Copy the entire [`galgame-godot-port` directory](skills/galgame-godot-port/) int
 
 ## Explore by title
 
+The three Tsumamigui ports use AliceHub’s native runtimes. Their [route-selection and regression notes](skills/galgame-godot-port/references/native-runtime.md) also apply when evaluating a Godot rebuild.
+
 | Case branch | Question | Read on main |
 | --- | --- | --- |
+| [Tsumamigui 1](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g1) | What uses the return value of a missing image? | [Missing assets and endings](skills/galgame-godot-port/references/tsumamigui-g1.md) |
+| [Tsumamigui 2](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g2) | Why is a purchased replay locked after restart? | [Purchases and ordinary saves](skills/galgame-godot-port/references/tsumamigui-g2.md) |
+| [Tsumamigui 3](https://github.com/keshi77Y/galgame-godot-port/tree/case/tsumamigui-g3) | Which lines can be recovered from damaged source messages? | [Voice evidence and missing text](skills/galgame-godot-port/references/tsumamigui-g3.md) |
 | [Tsuki ni Yorisou Otome no Sahou](https://github.com/keshi77Y/galgame-godot-port/tree/case/moon1) | Why does a character reappear several lines after leaving? | [Stage state and a failing save example](skills/galgame-godot-port/references/moon1.md) |
 | [Tsuki ni Yorisou Otome no Sahou 2 FV](https://github.com/keshi77Y/galgame-godot-port/tree/case/fv2) | Why can tapping a hidden Save button advance the story? | [Input and memory](skills/galgame-godot-port/references/qlie.md) |
 | [Sanoba Witch](https://github.com/keshi77Y/galgame-godot-port/tree/case/sanoba) | Why did 12 endings leave 561 rows unseen? | [Coverage and regression](skills/galgame-godot-port/references/sanoba.md) |
@@ -33,10 +38,11 @@ Copy the entire [`galgame-godot-port` directory](skills/galgame-godot-port/) int
 <details>
 <summary>Try the synthetic checks with Python 3.11+</summary>
 
-From the repository root, run the following commands. Both should exit with code 0. They check sample traces only. No game, phone or Godot installation is needed.
+From the repository root, run the following commands. All three should exit with code 0. They check sample traces only. No game, phone or Godot installation is needed.
 
 ```sh
 python skills/galgame-godot-port/scripts/check_port.py
+python skills/galgame-godot-port/scripts/check_native.py
 python skills/galgame-godot-port/scripts/check_gallery.py
 ```
 
