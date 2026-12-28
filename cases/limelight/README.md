@@ -2,8 +2,6 @@
 
 《橘光柠水随想曲》 · LimeLight Lemonade Jam · Godot 非官方个人移植
 
-[回到图册](../../README.md) · [查看工程记录和检查脚本](https://github.com/keshi77Y/galgame-port/blob/main/skills/galgame-port/references/godot/cases/limelight.md)
-
 | 回放中 | 按下「隐藏」后 |
 | --- | --- |
 | [![显示对白与工具栏](dialogue.png)](dialogue.png) | [![保留同一舞台与两名角色](hidden.png)](hidden.png) |
