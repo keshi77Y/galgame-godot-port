@@ -1,6 +1,6 @@
 # Visual novel porting · Galgame Port
 
-[简体中文](README.md) · [Skill](skills/galgame-port/SKILL.md) · [Illustrated guide](https://github.com/keshi77Y/galgame-port/tree/artbook) · [Contribute](CONTRIBUTING.md)
+[简体中文](README.md) · [Skill](skills/galgame-port/SKILL.md) · [Contribute](CONTRIBUTING.md)
 
 Will loading a save lead to the same next line? Trace one choice from the original through the build to the player’s actual input. Install `$galgame-port` once for all three approaches. The field guides are in Chinese.
 
@@ -59,6 +59,15 @@ python skills/galgame-port/scripts/check_gallery.py
 
 File new cases under their implementation first, update the index, then extract reusable methods. See [maintenance](CONTRIBUTING.md).
 
-[Engine study](https://github.com/keshi77Y/renpy-godot-porting-study) · [Visual review](https://github.com/keshi77Y/galgame-gpu-review) · [Regression](https://github.com/keshi77Y/zetesis-logon) · [Illustrated PDF](https://raw.githubusercontent.com/keshi77Y/galgame-port/artbook/VN-Porting-Illustrated.pdf)
+[Engine study](https://github.com/keshi77Y/renpy-godot-porting-study) · [Visual review](https://github.com/keshi77Y/galgame-gpu-review) · [Regression](https://github.com/keshi77Y/zetesis-logon)
 
 [MIT](LICENSE) covers original guides, code and synthetic examples. Artwork, character designs, screenshots and the illustrated PDF are excluded. No games, source assets or private traces are included in the skill.
+
+<details>
+<summary>Bonus · The original porting sketchbook</summary>
+
+Eight illustrated pages from the early days of the project.
+
+[Read online](https://github.com/keshi77Y/galgame-port/tree/artbook) · [Download PDF (24.2 MiB)](https://raw.githubusercontent.com/keshi77Y/galgame-port/artbook/VN-Porting-Illustrated.pdf)
+
+</details>
