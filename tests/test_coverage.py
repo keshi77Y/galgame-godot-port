@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIX = ROOT / "examples/coverage"
-SCRIPT = ROOT / "skills/galgame-godot-port/scripts/check_coverage.py"
+FIX = ROOT / "skills/galgame-port/assets/examples/coverage"
+SCRIPT = ROOT / "skills/galgame-port/scripts/check_coverage.py"
 sys.path.insert(0, str(SCRIPT.parent))
 from check_coverage import audit, compare
 

@@ -6,8 +6,8 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = Path("skills/galgame-godot-port")
-REPO = "https://github.com/keshi77Y/galgame-godot-port"
+SKILL = Path("skills/galgame-port")
+REPO = "https://github.com/keshi77Y/galgame-port"
 MARK = re.compile(r"^<!-- case: ([a-z0-9]+(?:-[a-z0-9]+)*) -->$", re.M)
 LINK = re.compile(r"(\]\()([^\s)]+)(\))")
 
@@ -33,7 +33,7 @@ def pages():
     entry = (ROOT / SKILL / "SKILL.md").read_text(encoding="utf8")
     homes = [(ROOT / name).read_text(encoding="utf8") for name in ("README.md", "README.en.md")]
     result = {}
-    for guide in sorted((ROOT / SKILL / "references").glob("*.md")):
+    for guide in sorted((ROOT / SKILL / "references").glob("*/cases/*.md")):
         text = guide.read_text(encoding="utf8")
         tags = MARK.findall(text)
         if not tags and "<!-- case:" not in text:
@@ -42,7 +42,7 @@ def pages():
             raise ValueError(f"Invalid or duplicate case ID in {guide.name}")
         key = tags[0]
         path = guide.relative_to(ROOT)
-        if f"](references/{guide.name})" not in entry:
+        if f"]({guide.relative_to(ROOT / SKILL).as_posix()})" not in entry:
             raise ValueError(f"Not linked from SKILL.md: {guide.name}")
         for home in homes:
             if f"]({REPO}/tree/case/{key})" not in home or f"]({path.as_posix()})" not in home:

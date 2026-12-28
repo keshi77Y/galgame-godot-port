@@ -1,0 +1,4 @@
+interface:
+  display_name: "视觉小说移植"
+  short_description: "按 Godot、Ren’Py 或原生引擎路线接手作品，核对剧情、存档和安卓交互"
+  default_prompt: "请用 $galgame-port 根据现有工程和目标选择移植路线，从原作找出一处遗漏分支，复测存读档并说明尚未覆盖的内容。"

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/galgame-godot-port/scripts/check_native.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/galgame-port/scripts/check_native.py"
 spec = importlib.util.spec_from_file_location("native", SCRIPT)
 native = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(native)

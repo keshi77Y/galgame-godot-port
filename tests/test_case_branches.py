@@ -10,10 +10,10 @@ from tools import case_branches as cases
 
 class CasePages(unittest.TestCase):
     def test_windows_navigation_uses_url_separators(self):
-        win = PureWindowsPath("skills/galgame-godot-port")
+        win = PureWindowsPath("skills/galgame-port")
         with patch.object(cases, "SKILL", win):
             page = cases.render(win / "references/sample.md", "# Sample")
-        self.assertIn("](skills/galgame-godot-port/SKILL.md)", page)
+        self.assertIn("](skills/galgame-port/SKILL.md)", page)
 
     def test_guides_are_available_without_switching_branches(self):
         for key, page in cases.pages().items():
@@ -21,7 +21,7 @@ class CasePages(unittest.TestCase):
                 self.assertIn(cases.REPO + "/tree/main", page)
                 self.assertNotIn("](../", page)
                 self.assertNotIn("<!-- case:", page)
-                self.assertIn("$galgame-godot-port", page)
+                self.assertIn("$galgame-port", page)
 
     def test_only_home_changes_and_independent_edits_stop_publication(self):
         with tempfile.TemporaryDirectory() as folder:

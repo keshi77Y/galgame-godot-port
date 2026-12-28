@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills" / "galgame-godot-port" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "galgame-port" / "scripts"))
 import check_gallery as gallery
 
 
@@ -26,7 +26,7 @@ class GalleryTest(unittest.TestCase):
                          [15000, 37000, 58000, 22000])
 
     def test_stale_then_repaired(self):
-        example = ROOT / "examples" / "stale-gallery.json"
+        example = ROOT / "skills/galgame-port/assets/examples" / "stale-gallery.json"
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             self.assertEqual(gallery.main([str(example)]), 1)

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Godot 视觉小说移植"
-  short_description: "从原作清单识别遗漏分支，推进可玩路线并复核演出、存档与安卓操作"
-  default_prompt: "请用 $galgame-godot-port 接手当前移植，独立核对原作与工程，优先打通一条遗漏路径，再说明新增可玩范围和未测项。"

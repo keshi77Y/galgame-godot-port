@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/galgame-godot-port/scripts/check_entry.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/galgame-port/scripts/check_entry.py"
 spec = importlib.util.spec_from_file_location("entry", SCRIPT)
 entry = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(entry)

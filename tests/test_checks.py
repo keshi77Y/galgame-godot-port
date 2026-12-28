@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "galgame-godot-port" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "galgame-port" / "scripts"))
 import check_port as cp
 
 
@@ -21,11 +21,19 @@ class PortTest(unittest.TestCase):
         return " | ".join(cp.check_steps(self.c, self.o))
 
     def test_published_mistap(self):
-        fixture = Path(__file__).resolve().parents[1] / "examples" / "mistap.json"
+        fixture = Path(__file__).resolve().parents[1] / "skills/galgame-port/assets/examples" / "mistap.json"
         self.o = cp.read(fixture)
         issues = cp.check_steps(self.c, self.o)
         self.assertEqual(len(issues), 1)
         self.assertTrue(issues[0].startswith("step 12:"))
+        self.assertEqual(self.layout(), "")
+
+    def test_renpy_empty_slot(self):
+        fixture = Path(__file__).resolve().parents[1] / "skills/galgame-port/assets/examples" / "renpy-mistap.json"
+        self.o = cp.read(fixture)
+        issues = cp.check_steps(self.c, self.o)
+        self.assertEqual(len(issues), 1)
+        self.assertTrue(issues[0].startswith("step 7:"))
         self.assertEqual(self.layout(), "")
 
     def test_clean_fixture(self):

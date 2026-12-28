@@ -27,4 +27,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python -O -m unittest discover -s tests
-      - run: python skills/galgame-godot-port/scripts/check_port.py
+      - run: python skills/galgame-port/scripts/check_port.py
+      - run: python skills/galgame-port/scripts/check_native.py
+      - run: python skills/galgame-port/scripts/run_probe.py --help
+      - run: python skills/galgame-port/scripts/run_renpy_probe.py --help

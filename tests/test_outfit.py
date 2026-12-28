@@ -2,7 +2,7 @@ import runpy
 import unittest
 from pathlib import Path
 
-path = Path(__file__).resolve().parents[1] / "skills/galgame-godot-port/scripts/check_outfit.py"
+path = Path(__file__).resolve().parents[1] / "skills/galgame-port/scripts/check_outfit.py"
 check = runpy.run_path(str(path))["check"]
 
 

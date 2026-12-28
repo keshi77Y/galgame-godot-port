@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "galgame-godot-port"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "galgame-port"
 spec = importlib.util.spec_from_file_location("stage", SKILL / "scripts" / "check_stage.py")
 stage = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stage)
