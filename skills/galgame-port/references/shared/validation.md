@@ -152,6 +152,8 @@ python scripts/check_ui.py before.png after.png --box 310 535 1170 658
 
 ### 自然解锁与全开档污染
 
+全解锁仅供浏览时，分别用空档和已有少量进度的档案测试。先只浏览并退出，重启后对比实际解锁与已读集合。再保持全解锁走正文，确认新获得的内容会保留。参见 [Ren’Py 回想连播](../renpy/cases/jashin.md)和 [Godot 鉴赏切换](../godot/cases/wanakuri-g2.md)。
+
 先用未购买的普通档检查进入独立鉴赏再返回是否写入进度，再用满足条件的普通档检查扣款后、重启后和再进店的状态。运行 `python scripts/check_native.py` 试跑合成记录。只适用于购买立即解锁的一次性商品，其他规则应重新定义预期。见[数据格式和限制](../native/engine.md)。
 
 <a id="transition-checks"></a>

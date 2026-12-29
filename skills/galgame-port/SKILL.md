@@ -31,6 +31,7 @@ description: 接手或评估获得授权的 GAL、ADV 和视觉小说移植。�
 | 作品或样例 | 重点验证 |
 | --- | --- |
 | [Ren’Py · 空快档反例](references/renpy/cases/quickload.md) | 禁用外观、Screen 命中和剧情游标 |
+| [邪娠娼館](references/renpy/cases/jashin.md) | 回想连播误写主线收集与已读、全解锁切换、[RAPT 非 ASCII 文件名检查](references/renpy/rapt-release.md) |
 | [妻中蜜1 · 原生对照](references/native/cases/tsumamigui-g1.md) | 空卷号、主画面误用、结局查表与片头误判 |
 | [妻中蜜2 · 原生对照](references/native/cases/tsumamigui-g2.md) | 事件位写入、全开隔离、字体裁切与恢复坐标 |
 | [妻中蜜3 · 原生对照](references/native/cases/tsumamigui-g3.md) | 兼容分支、两套脚本、原声听译与缺文披露 |

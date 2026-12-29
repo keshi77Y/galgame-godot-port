@@ -33,6 +33,7 @@ The title opens a case branch. The last column links to the same material on mai
 | Title or example | Approach | Question | Read on main |
 | --- | --- | --- | --- |
 | [Empty slot](https://github.com/keshi77Y/galgame-port/tree/case/renpy-quickload) | Ren’Py | Why does a disabled button advance dialogue? | [Step 7](skills/galgame-port/references/renpy/cases/quickload.md) |
+| [邪娠娼館](https://github.com/keshi77Y/galgame-port/tree/case/jashin) | Ren’Py | Why did one replay add five CGs to story progress? | [Replay isolation and APK filenames](skills/galgame-port/references/renpy/cases/jashin.md) |
 | [Tsumamigui 1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | Native | What uses the return value of a missing image? | [Missing assets and endings](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
 | [Tsumamigui 2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | Native | Why is a purchased replay locked after restart? | [Purchases and ordinary saves](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
 | [Tsumamigui 3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | Native | Which lines can be recovered from damaged source messages? | [Voice evidence and missing text](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
