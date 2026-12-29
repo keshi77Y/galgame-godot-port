@@ -37,6 +37,8 @@ description: 接手或评估获得授权的 GAL、ADV 和视觉小说移植。�
 | [妻中蜜3 · 原生对照](references/native/cases/tsumamigui-g3.md) | 兼容分支、两套脚本、原声听译与缺文披露 |
 | [人妻♪かすみさん 第一部](references/godot/cases/kasumi-g1.md) | 同曲进入片尾的播放游标、回放译文错位与独立头像 |
 | [人妻♪かすみさん 第二部](references/godot/cases/kasumi-g2.md) | 长段撤销与跨选项回退、普通收集、无入口脚本 |
+| [恶之女干部 2](references/godot/cases/akuonna2.md) | 沉浸模式被窗口偏好覆盖、输入法返回误开局、匿名发言者缺字 |
+| [恶之女干部 满月之夜](references/godot/cases/akuonna-fmn.md) | 整图菜单重复绘制、关闭信息页误触、收集进度隔离 |
 | [巨乳幻想4](references/godot/cases/kf4.md) | 换装后预览不变、图鉴与剧情分开验图、动态拖影读档。用 `scripts/check_outfit.py` 核对两种构图的往返切换。 |
 | [近月一代 · 错题本](references/godot/cases/moon1.md) | 跨句残留、插入图层后重入漏播、片头占位、同声道换音、分支回退。用 `scripts/check_entry.py` 对照顺读和重入的演出开关组合。 |
 | [近月 2 FV](references/shared/cases/fv2.md) | 隐藏工具栏的点按归属、空快读、双端内存测量 |
