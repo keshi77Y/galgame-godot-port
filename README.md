@@ -1,82 +1,79 @@
-# 视觉小说移植 · Galgame Port
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-port/tree/main)　·　[全部方法](skills/galgame-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[总 Skill](skills/galgame-port/SKILL.md)　·　[贡献案例](CONTRIBUTING.md)
+# 《橘光柠水随想曲》 · 鉴赏页一闪而过的旧图
 
-**读档后，下一句还会走到原来的分支吗？** 从一条可以重走的路径开始，对照原作、当前构建和实际操作。一个 `$galgame-port` 覆盖三条移植路线，安装一次即可按作品查阅。
 
-| 实现路线 | 适合的工程 | 先看一个案例 |
+> 请用 $galgame-port 参照《橘光柠水随想曲》，逐帧追踪切页时每个格子的请求来源、实际图像和显示顺序。标出第一帧错误，再检查离开后重新进入同一页。
+
+在安装后的 Skill 根目录运行下面的合成实验。第一条应通过，第二条预期返回 1。新页最后一帧看起来正确，但检查器能发现中途仍用了上一次访问的请求。这个反例演示排查方法，真机疑似串页尚未稳定复现。
+
+```sh
+python scripts/check_gallery.py
+python scripts/check_gallery.py assets/examples/stale-gallery.json
+```
+
+[回到 Skill](skills/galgame-port/SKILL.md) · [同一句回放的界面对照](https://github.com/keshi77Y/galgame-port/tree/artbook/cases/limelight) · [鉴赏检查器](skills/galgame-port/scripts/check_gallery.py) · [合成记录](skills/galgame-port/assets/gallery.json)
+
+**接手时先问玩家从哪里进、看到哪一句、做了哪个动作。** 某一张图有残影，先查同种合成规则。某一次切页闪图，先查提交时还活着的旧任务。下面的数字来自这个项目，换作品要重新取样。
+
+## 先确定漏了什么
+
+1. 用原作当前生效的脚本表作分母。按补丁优先级选取同名文件，保存来源、原行、条件、选项与跳转目标，和中文补丁逐段对照。无声行保留，不能用语音数推算对白数。译文合句要能追溯到各个原行。
+2. 在导入前、编译后和运行时分别记录原行 ID。旧版按场景过滤，138 篇有效 PSB 的 69,636 条中文正文只接入了 56,160 条。**13,476 条差额来自筛选范围**。先逐项区分源文件缺失、过滤、映射错误和没有走到，避免反复解包。
+3. 从前一段正常进入，走过修复位置再到下一段。分支前存档，重启后改选，再各走过汇合点一句。旧档保留当时的选择历史。Windows 加速流程到达六条个人线、普通结局和七篇后日谈，互斥路径仍要单列。[按原作对账](skills/galgame-port/references/shared/validation.md#scope)
+
+## 一张脸有灰边，哪些图要一起查？
+
+| 线索 | 第一项检查 | 复测方法 |
 | --- | --- | --- |
-| [Godot](skills/galgame-port/references/godot/engine.md) | 场景树、剧情控制器、信号与异步资源 | [切页时闪过的旧图](skills/galgame-port/references/godot/cases/limelight.md) |
-| [Ren’Py](skills/galgame-port/references/renpy/engine.md) | 脚本转译、Screen、ATL、回滚与外置解释器 | [灰色快读键与误翻页](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [原生引擎](skills/galgame-port/references/native/engine.md) | 沿用原脚本，在原引擎或兼容运行时上适配 | [购买后重启仍上锁](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
+| 眉眼和嘴边出现旧表情细线 | 原尺寸取差分 alpha 直方图，结合源命令确认覆盖或叠加语义 | 同一事件从前一句进入、读档恢复、鉴赏直开，比较同一区域 |
+| 立绘零件漂移或消失 | 保留日文原名，按父组和图层 ID 找坐标。服装、姿势和整人偏移另查配置 | 同一角色换姿势、换表情、离场，再查头像是否独立更新 |
+| 夜景发灰，头像正常 | 对齐同一原行、同一姿势、同一光照指令，分开抽样底图、舞台人物与头像 | 进夜景、换人、退回白天，各检查一次调色状态，避免全屏提亮 |
 
-**共用方法**　[定范围](skills/galgame-port/references/shared/workflow.md) · [排优先级](skills/galgame-port/references/shared/delivery.md) · [分支对账](skills/galgame-port/references/shared/validation.md#scope) · [界面](skills/galgame-port/references/shared/ui.md) · [触控](skills/galgame-port/references/shared/android.md) · [性能](skills/galgame-port/references/shared/performance.md) · [双端对照](skills/galgame-port/references/shared/differences.md)
+本作有 22 份画布布局、18 份站姿配置、22 份无 BOM 的 UTF-16LE 配置表。先用画布边界、父组和图层尺寸验证布局，再用服装与表情配置确认能否选到该层。坐标齐全仍可能选错姿势。
 
-## 命令安装
+针对 ev510 的残影，查到 3,251 个有依据的二值替换组件。将底图复制到可写的原尺寸画布，按源坐标用遮罩覆盖有效像素，再统一缩放。Godot 可用 `Image.blit_rect_mask`。分别缩放底图和差分会在边缘混入旧像素。保留真正的半透明叠层，另有 4 个需要完整替换 RGBA 的特例。**只有 0 和 255 两种 alpha 不能单独证明应当替换。** 在 1280 × 720 对照帧里，8,811 个变化像素全部落在差分矩形内。再查原尺寸摘要和另一种缩放倍率，避免只对一个窗口凑偏移。
 
-使用 Codex 自带的技能安装器和 Python 3.11+。第一条用于 Windows PowerShell，第二条用于 macOS 或 Linux。自定义了 CODEX_HOME 时替换安装器目录。已有同名目录时先核对本地改动，安装器不会覆盖它。
+## 隐藏后第一次点按，只恢复界面
 
-```powershell
-py "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
-```
+- 记录当前事件、选择、焦点、原本可见的控件和主线进度。保持舞台及画面内部装饰运行。恢复时只还原该次隐藏的控件，回放中不可操作的主线菜单也要保持关闭。
+- 跟踪触摸编号，取消的触摸不执行动作。吃掉唤醒用的按下、抬起和相应的模拟鼠标事件。返回键先恢复，再次返回才退出。分别在原选项、快进键与空白处试一次，确保没有选中、翻句或穿透。然后单独点一次继续，应该只走一句。
+- 把临时全解锁作为浏览条件，读取自然收集记录时合并展示，退出后丢弃临时条件。用全新和部分收集两种档案，打开差分、重温、退出、冷启动，逐项核对真实已见集合。测重温前先确认所选差分确有剧情来源。
 
-```sh
-python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
-```
+## 切页闪图要记录中间帧
 
-在下一次对话中试试这条指令。
+复测路径为 SD → 立绘重温 → 影片 → 音乐 → 回放首卡。真机曾有一次疑似串页，桌面未稳定复现。切页时让旧请求失效，清空过期队列。提交纹理前同时核对访问编号、格位目标和控件实例。已从树上移除的按钮即使晚发信号，也不能改写当前页。故意延迟旧回调再切回同一个标签，验证旧请求确实被拒绝。
 
-> 请用 $galgame-port 接手当前工程。先确认实际运行路线，再从原作找一条遗漏分支。选择前存档，两边各走一次，重启后核对下一句、声音与收集状态，说明还没测到哪里。
+在安装后的 Skill 目录运行 `python scripts/check_gallery.py`。不传参数使用合成样例，传入 UTF-8 JSON 路径可检查自己的记录。检查器离线读取记录，采集需在项目中接入。
 
-## 按作品浏览
+| 字段 | 如何采集 |
+| --- | --- |
+| `pages[].visit` | 每次打开或翻页产生唯一字符串，重进同页也换编号 |
+| `expected` | 按原作索引和当前解锁条件独立算出的资源 ID 数组，跳过没有内容的装饰格 |
+| `frames[].us` | 从点击起算的单调时钟微秒数，逐帧递增，每次访问重新起算 |
+| `frames[].cells` | 按目标格位记录实际显示，空位写 `null`，有图写 `[请求发起时的访问编号, 实际资源ID]`。不能在显示时抄当前页编号 |
+| `interrupted` | 提前切走的非末页可设为 `true`，允许未装齐，仍会检查错图、串页和已显示内容丢失 |
 
-作品名打开对应分支，最右列直接阅读主分支的同一份案例。三部《妻中蜜》来自 AliceHub 兼容运行时，《近月 2 FV》保留双端取样。空快档一例使用合成数据。
+例如把样例第二页的一格来源改成上一页，即使 ID 相同且末帧恢复，仍应失败。[现成反例](skills/galgame-port/assets/examples/stale-gallery.json) 在 b 页第 1 帧第 1 格触发，均从 0 起算。退出码 0 表示所给记录通过，1 表示检测到异常，2 表示输入或参数不合法。适用于格位固定、逐步填充的列表。主动重排要新开一次访问。采样遗漏的帧无法追溯，资源 ID 也不能验证图片像素。
 
-WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
+![Windows 两次单独观测，先出界面再逐张填充](skills/galgame-port/assets/limelight-timing.svg)
 
-| 作品或示例 | 路线 | 从一个问题入手 | 主分支记录 |
-| --- | --- | --- | --- |
-| [空快档反例](https://github.com/keshi77Y/galgame-port/tree/case/renpy-quickload) | Ren’Py | 快读键变灰后为什么还能推进？ | [第 7 步](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [邪娠娼館](https://github.com/keshi77Y/galgame-port/tree/case/jashin) | Ren’Py | 只看了一次回想，为什么主线多了五张 CG？ | [连播隔离与 APK 文件名](skills/galgame-port/references/renpy/cases/jashin.md) |
-| [孕女](https://github.com/keshi77Y/galgame-port/tree/case/harame) | Ren’Py | 鉴赏图都能打开，为什么翻页时还是一串编号？ | [原图菜单、遮罩与音轨采样](skills/galgame-port/references/renpy/cases/harame.md) |
-| [妻蜜ねぶり](https://github.com/keshi77Y/galgame-port/tree/case/tumamitu) | Ren’Py | 回放快进时隐藏界面，恢复后还在原句吗？ | [恢复首击与快进定时器](skills/galgame-port/references/renpy/cases/tumamitu.md) |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | 原生引擎 | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g1) | Godot | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-port/references/godot/cases/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g2) | Godot | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-port/references/godot/cases/kasumi-g2.md) |
-| [恶之女干部 2](https://github.com/keshi77Y/galgame-port/tree/case/akuonna2) | Godot | 开了沉浸模式，为什么系统栏还在？ | [窗口偏好、改名返回与匿名姓名](skills/galgame-port/references/godot/cases/akuonna2.md) |
-| [恶之女干部 满月之夜](https://github.com/keshi77Y/galgame-port/tree/case/akuonna-fmn) | Godot | 放大菜单后为什么露出两套按钮？ | [焦点图、触摸穿透与收集隔离](skills/galgame-port/references/godot/cases/akuonna-fmn.md) |
-| [巨乳幻想4](https://github.com/keshi77Y/galgame-port/tree/case/kf4) | Godot | 选了原装，为什么预览还是特典服装？ | [换装、剧情用图与转场读档](skills/galgame-port/references/godot/cases/kf4.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-port/tree/case/moon1) | Godot | 为什么正常读有音乐，重新进入却静音？ | [错题本、跨句退场与四种入口复测](skills/galgame-port/references/godot/cases/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-port/tree/case/fv2) | Godot + Ren’Py | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-port/references/shared/cases/fv2.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-port/tree/case/sanoba) | Godot | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-port/references/godot/cases/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-port/tree/case/limelight) | Godot | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-port/references/godot/cases/limelight.md) |
-| [妻子的大学生活](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g1) | Godot | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-port/references/godot/cases/wanakuri-g1.md) |
-| [迷上小伙的兼职太太](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g2) | Godot | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-port/references/godot/cases/wanakuri-g2.md) |
-| [大阪烧店的阿姨](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g3) | Godot | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-port/references/godot/cases/wanakuri-g3.md) |
+同一台 Windows 电脑各测一次。同步加载首帧含八图，耗时 408.59 ms。排队后界面 12.86 ms、首图 98.26 ms、八图 309.94 ms。最长相邻帧间隔仍有 85.41 ms。检查器分别输出这四项，最后一项只比较已记录的相邻帧。首帧之前的等待要单独看。
 
-## 在仓库根目录试跑
+## 做单 APK 时怎样守住资源完整性？
 
-以下命令只检查合成记录。实际工程需要独立采集，详见[验证指南](skills/galgame-port/references/shared/validation.md)。
+1. **先算签名后余量。** 1.0 的数据包为 6,720,400,891 字节。先按路径、长度、SHA-256 和编码方式建表，算入索引、对齐、签名和 ZIP 目录开销。留存高保真版本。这个案例的单包使用 ZIP32，不能推断任意安装器都接受相同大小。
+2. **按资产类别验证。** 5,045 张图采用原尺寸有损 WebP，逐张核对宽高和所有 alpha 样本。项目试用可见像素 RGB PSNR 34 dB 作为初筛，541 张误差偏大的图回退，另有 6 张遮罩或无收益图片原样保留。额外肉眼检查透明边缘与渐变。不要把这个阈值当成通用质量保证。
+3. **声音按字节还原。** 33,235 条语音中有 33,221 条共享一段完全相同的 Vorbis 数据。保留每条独有的页头、位置与音频数据，读取时拼回后逐条对原 SHA-256。11 段视频不变。只对确认完全重复、可以无损还原的区间做共享。
+4. **验签后再读高偏移。** 1.0.1 单包共 4,116,166,867 字节，40,103 个内容文件和两项辅助数据。用实际读取器抽取四条语音及偏移 4,048,894,484 字节的片头，核对读出内容和时长。另查同证书覆盖、安装后冷启、旧档和图标。Windows 能读到高偏移只能证明该读取路径工作。
 
-```sh
-python skills/galgame-port/scripts/check_port.py
-python skills/galgame-port/scripts/check_native.py
-python skills/galgame-port/scripts/check_gallery.py
-```
+## 交给玩家前划清证据范围
 
-新增作品时先归入实际路线，再更新总索引，最后提炼共用方法。见[维护流程](CONTRIBUTING.md)。
+| 版本与环境 | 已有证据 | 仍需确认 |
+| --- | --- | --- |
+| 1.0.1 · Android 16 真机 | 600 秒窗口，采样中位帧间隔 16.61 ms，P95 为 16.80 ms。打开全解锁鉴赏附近出现约 432、366、399 ms 长间隔 | 有采样缺口，长间隔与具体任务的因果关系待查 |
+| 1.0.3 · Windows 与签名包 | 回放、回想、CG、SD 隐藏恢复定点验证。4,116,473,854 字节单包通过验签和载荷核对 | 手机覆盖安装、桌面图标、真实返回键、切页和首屏耗时待玩家复测 |
 
-[双端研究](https://github.com/keshi77Y/renpy-godot-porting-study) · [本地画面复核](https://github.com/keshi77Y/galgame-gpu-review) · [跨版本回归](https://github.com/keshi77Y/zetesis-logon)
+收反馈只需版本、机型和系统、进入顺序、是否临时全开、预期和实际、能否重复。截图先遮掉私人信息。按首次出错位置补测，保留旧证据及对应版本，避免因一次 UI 调整重跑无关路线。
 
-原创文档、脚本与合成样例采用 [MIT 许可](LICENSE)。图册、插画、角色设计、PDF 和对照截图另行管理。安装内容不含游戏包、原作素材或私人记录。
-
-<details>
-<summary>彩蛋 · 最初的移植图册</summary>
-
-这八页记录了最初做移植时遇到的问题。
-
-[在线翻阅](https://github.com/keshi77Y/galgame-port/tree/artbook) · [下载 PDF（24.2 MiB）](https://raw.githubusercontent.com/keshi77Y/galgame-port/artbook/VN-Porting-Illustrated.pdf)
-
-</details>
+原作《ライムライト・レモネードジャム》。中文模组 **[Can/need x 破琵琶生产公社]**，个人移植 **亦欢亦苦 / keshi77Y**。感谢原作团队、汉化团队和测试玩家。仓库样例使用合成 ID，不附游戏数据、存档或签名材料。
