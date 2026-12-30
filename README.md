@@ -1,87 +1,97 @@
-# 视觉小说移植 · Galgame Port
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-port/tree/main)　·　[全部方法](skills/galgame-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[总 Skill](skills/galgame-port/SKILL.md)　·　[贡献案例](CONTRIBUTING.md)
+# 《魔女的夜宴》 · 走完 12 个结局，还差哪些行？
 
-**读档后，下一句还会走到原来的分支吗？** 从一条可以重走的路径开始，对照原作、当前构建和实际操作。一个 `$galgame-port` 覆盖三条移植路线，安装一次即可按作品查阅。
 
-| 实现路线 | 适合的工程 | 先看一个案例 |
+> 请用 $galgame-port 参照《魔女的夜宴》，从原作独立列出章节、选择点和选项，分别找出未接入与未访问的部分。选一处章内分歧，在选前存档、换线、重启后验证。
+
+[验收方法](skills/galgame-port/references/shared/validation.md) · [Android 操作](skills/galgame-port/references/shared/android.md) · [覆盖检查脚本](skills/galgame-port/scripts/check_coverage.py)
+
+![桌面路径覆盖分布。12 个结局均已到达，仍有 561 行分布在 25 章](skills/galgame-port/assets/sanoba-coverage.svg)
+
+一个选择把玩家带到两段不同的对白，随后两段都回到同一个结局。只检查结局时，漏跑一支也能通过。这个项目的桌面自动化走到了 12 个结局，合并访问记录后，仍有 49 段里的 561 行没有出现。下一步可以从这 49 段的上游选择开始找，优先补测分歧最大的路径。
+
+<a id="lessons"></a>
+
+## 前期做对了什么，又在哪里走偏了
+
+**最大的错误在测试开始前。** 早期先选了两类脚本，得到了 96 份，再按旧版路径排除 7 份。之后的代表路线、脚本检查和包体核验都围着这 89 份做。相同的过滤条件同时决定了生产输入和验收范围。即使每一次检查都诚实通过，范围错误仍然不会出现。
+
+重新把独立的 101 份源目录和 0.8.0 包内索引放在一起，发现缺 12 份脚本、34 个选择点和 68 个选项位。**其中 14 个缺失选择点就在已经打包的章节里。** 即使补齐所有缺失文件，依旧可能漏掉整条分支。这里的选项位按选择点与局部序号核对，尚不能证明选项含义和落点相同。
+
+### 值得保留的做法
+
+| 当时有用的做法 | 下一部作品怎样复用 | 何时会失效 |
 | --- | --- | --- |
-| [Godot](skills/galgame-port/references/godot/engine.md) | 场景树、剧情控制器、信号与异步资源 | [切页时闪过的旧图](skills/galgame-port/references/godot/cases/limelight.md) |
-| [Ren’Py](skills/galgame-port/references/renpy/engine.md) | 脚本转译、Screen、ATL、回滚与外置解释器 | [灰色快读键与误翻页](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [原生引擎](skills/galgame-port/references/native/engine.md) | 沿用原脚本，在原引擎或兼容运行时上适配 | [购买后重启仍上锁](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
+| 用原图和配置定色，把录屏留给运动分析 | 先固定语言、窗口与色彩空间，分别对照按钮常态、按下态、禁用态和热区。录屏找入场、停顿和离场时刻 | 两端同样偏色也能让自比截图通过，需保留独立的原作参照 |
+| 从开场人物运镜提炼同类演出 | 先还原一段的相机、角色和头像三条轨迹，再找另一章相同指令、不同初态。检查起点、中段、终点和下一句是否复位 | 只对终帧会漏掉首帧延迟、途中跳帧和人物残留 |
+| 相同姿态的表情按语音时钟驱动，保持身体与其他层不变 | 从语音起点定位表情键，分别测试有声、静音、跳过和中途读档。只对有来源的同类动作批量应用 | 姿态、遮罩或锚点变了就重新核对。一次实测的毫秒数不能推广到所有角色 |
+| 保留可运行旧版，按稳定事件定位新旧映射 | 开发时用隔离档案测试新入口，拿旧档副本验证读档后下一句和后续分支。未做迁移就写明旧版回退方法 | 旧版可启动只能证明有回退入口，无法证明旧档兼容新版 |
+| 让真实输入经由界面提交，保留每条路径的访问顺序 | 比对屏幕实际显示的选项、选中后的首句、汇合处旗标及结局。统计时才去重 | 直接把状态设到目标结局会掩盖坏入口、坏条件和解锁错误 |
 
-**共用方法**　[定范围](skills/galgame-port/references/shared/workflow.md) · [排优先级](skills/galgame-port/references/shared/delivery.md) · [分支对账](skills/galgame-port/references/shared/validation.md#scope) · [界面](skills/galgame-port/references/shared/ui.md) · [触控](skills/galgame-port/references/shared/android.md) · [性能](skills/galgame-port/references/shared/performance.md) · [双端对照](skills/galgame-port/references/shared/differences.md)
+### 应当更早改掉的做法
 
-## 命令安装
+| 误判或浪费 | 当时就能看见的信号 | 下次的动作 |
+| --- | --- | --- |
+| 把“只要中文版”扩大成内容版本选择 | 同一部作品有多份语言、脚本和补充包 | 把语言、内容范围、目标平台分三列。先找脚本来源和覆盖关系，存在但未接、缺来源、不可读、受限分别登记 |
+| 把 7 条旧路径通过说成全剧情通过，报出缺少分母的百分比 | 旧包 12 个选择点全在共通线，个人线一个都没有 | 每条主线先找一个不属共通线的原作标记。进度报已到达的入口、终点和未测范围，不能从路径数推整作完成率 |
+| 反复给演出微调出包 | 0.8.0 的记录有 11,222 句表情处理，新增可玩剧情却为零 | 演出改善和剧情净增分栏。主线仍缺段时优先处理影响最多入口的单个原因。用户指定专项或真实平台问题再提前出包 |
+| 把原生界面理解成换了原图 | 图像相符，返回层级、焦点、解锁或阅读中调用仍可能错 | 从标题和阅读两处进入同一个界面，分别点返回。按原作检查回到哪里、背景音是否继续、当前句是否变化 |
+| 同一份报告混用窗口实跑、模拟环境和手机结论 | 同一版本名有数个构建，真机操作分散在不同包上 | 用安装包摘要绑定每项证据。用户指定真机时不再消耗时间排查其他环境；只在同输入、同平台的最小复现后判断引擎问题 |
+| 历史版本反复复制资源，清掉后旧报告失去依赖 | 导出暂存、回归副本和 APK 同时增长，旧链接失效 | 先算峰值，保留最小失败样本和输入摘要，清理前做一次按清单恢复。缺失的旧证据降级为历史描述 |
+| 把推测当作事实，让用户反复纠偏 | 材料只表明文件位置或版本标签，却被用来判定角色年龄、内容范围或是否有源稿 | 把用户说明、直接核实、尚待确认分开写。只针对具体问题说明限制和依赖，继续独立可做的部分 |
 
-使用 Codex 自带的技能安装器和 Python 3.11+。第一条用于 Windows PowerShell，第二条用于 macOS 或 Linux。自定义了 CODEX_HOME 时替换安装器目录。已有同名目录时先核对本地改动，安装器不会覆盖它。
+### 如果重新给半小时
 
-```powershell
-py "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
-```
+假设已能存读档，现有任务包括“按钮位置偏了几个像素”“章内选项消失”“后日谈入口没开”。如果偏移不影响操作，先查后两项是否同源。把原作的一处章内选择和一个后日谈入口放到同一张清单，对照导入前、编译后、运行时最先出现差异的位置。
+
+- 两者都没进编译结果，先查输入白名单或统一过滤，再对全部同类条目批量复核。
+- 已经编译却不显示，检查选项条件和结局写入的解锁状态。先用一份正常入口的档案复现，避免全开档掩盖问题。
+- 排除共同原因后，优先恢复能解锁后续路线的一处。验证选择前存档、两种选择和读档后的首句。时间到时写清实际新走到哪里，未实跑的条目仍留在待测表。
+
+下一轮接着最早的未解决分歧走。若只有一个结局失败，先复查它用到的共同依赖，判断其他路线的旧证据是否仍有效。下文的 411 路线就是这种情况。
+
+[带走这套推进方法](skills/galgame-port/references/shared/delivery.md) · [用三份清单重现漏检](skills/galgame-port/references/shared/validation.md#scope)
+
+## 先确定统计单位
+
+以下数据来自简中 Godot 4.8 工程 0.9.0-cn 的本地交接记录。表中 0.8.0 的数字按当时包内数据重新核过。作品名用于说明案例，插图是按核对结果绘制的原创统计图。
+
+| 指标 | 0.8.0 | 0.9.0-cn | 核对依据 |
+| --- | ---: | ---: | --- |
+| 章节文件 | 89 | 101 | 按脚本标识区分同编号分支 |
+| 运行时对白行 | 34,655 | 53,196 | 编译后的可寻址行 |
+| 选择点 / 可选项 | 12 / 26 | 46 / 94 | 一个选择点可有多个选项 |
+| 事件图原组 | 23 | 92 | 按原组统计，差分和组合图另记 |
+
+**53,190 句源稿如何得到 53,196 行？** 53,187 句直接匹配，3 句使用配套脚本回填，另有 6 行只见于配套脚本。应保留回填和新增的来源。单纯计算新旧行数之差无法证明哪些句子改译、插入或删除。
+
+**92 组图怎样验收？** 索引中有 1,196 个唯一事件图引用。对照表应分别记原组、引用、打包文件及触发位置。还要从未解锁状态进入剧情，实际查看差分，再重启回到鉴赏。引用解析成功只能说明有映射。
+
+## 重算一次桌面路径
+
+1. 从编译图枚举预期行号，键由章节、段和段内序号组成。另列选择点、章节和结局集合。所有记录使用同一个版本的稳定编号。
+2. 每次从真实入口开始，记录按顺序走到的行、选择点和最终结局。回退时允许同一行出现多次。先检查各路径的终点、存读恢复和运行错误。
+3. 本例 411 路线遇到了新增人物部件缺少定位锚点的问题。遇到这种舞台错误时，保留首轮失败记录。修复后用独立档案重走受影响的路线，核对输入是否仍可比较，再按路线替换旧记录。此例沿用了 11 条原记录，另 1 条复测后合并。
+4. 去重后比较两个方向的差集。预期有而记录没有的行进入待测表，记录中出现的未知行先检查构建版本和编号转换。重算结果为 52,635 / 53,196 行，未知行 0。第 009、313、315、216 章分别有 53、51、49、49 行未访问。尚不能判断其中每一行是否可达。
+
+桌面证据来自 Windows 窗口自动化，包含 7 个正篇终点和 5 个后日谈终点。画面采用抽样核验。行号出现无法证明每个画面、音效或转场都正确。
+
+## 两个容易混淆的 Android 结果
+
+- **一次返回关了两层。** 在关于页按一次返回，有时先到标题，随即又弹出退出框。该项目在 Android 上同时收到系统返回通知和取消键事件。修复把两条入口汇合到同一返回处理函数，并在 Android 上设置 260 毫秒的防重复窗口。复用时先记录事件来源和时间，另测有意的连续两次返回，避免误吞第二次操作。
+- **同一版本名有多次构建。** 最终构建的安装包改名后，用 SHA-256 与包体验收和真机记录匹配。Android 16 单机 300 秒试跑涉及标题、开场、返回、鉴赏预览和前后台恢复。快速存读的手机证据来自前一构建。没有用最终包在手机上连续跑完所有路线、验证全部影片或多机兼容性。
+
+## 用合成数据复现
+
+以下双清单示例从安装后的 Skill 根目录用 Python 3.11 或更新版本执行。若要区分已编译与已走到的范围，再运行[内置的三清单示例](skills/galgame-port/references/shared/validation.md#scope)。
 
 ```sh
-python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
+python scripts/check_coverage.py assets/examples/coverage/source.json assets/examples/coverage/runs.json
 ```
 
-在下一次对话中试试这条指令。
+示例故意漏走一行。两个结局都匹配，`rows.missing` 返回 `garden.2`，退出码为 1。复制一份运行记录，在第二条路径的 `rows` 里加入 `garden.2` 再运行，退出码应为 0。
 
-> 请用 $galgame-port 接手当前工程。先确认实际运行路线，再从原作找一条遗漏分支。选择前存档，两边各走一次，重启后核对下一句、声音与收集状态，说明还没测到哪里。
+源文件是一个对象，运行文件是对象数组。每个对象都含 `chapters`、`choices`、`endings` 和 `rows` 四个字符串数组。源集合非空且编号唯一，运行中可以重复访问；未到结局的路径可以传空的 `endings`。退出码 0 表示四组集合一致，1 表示有差集，2 表示输入无效。工具不检查顺序、分支条件、各个选项的覆盖或音画质量。导入前按构建哈希和测试结果筛选记录，只在本地处理真实工程。
 
-## 按作品浏览
-
-作品名打开对应分支，最右列直接阅读主分支的同一份案例。三部《妻中蜜》来自 AliceHub 兼容运行时，《近月 2 FV》保留双端取样。空快档一例使用合成数据。
-
-WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
-
-| 作品或示例 | 路线 | 从一个问题入手 | 主分支记录 |
-| --- | --- | --- | --- |
-| [空快档反例](https://github.com/keshi77Y/galgame-port/tree/case/renpy-quickload) | Ren’Py | 快读键变灰后为什么还能推进？ | [第 7 步](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [邪娠娼館](https://github.com/keshi77Y/galgame-port/tree/case/jashin) | Ren’Py | 只看了一次回想，为什么主线多了五张 CG？ | [连播隔离与 APK 文件名](skills/galgame-port/references/renpy/cases/jashin.md) |
-| [孕女](https://github.com/keshi77Y/galgame-port/tree/case/harame) | Ren’Py | 鉴赏图都能打开，为什么翻页时还是一串编号？ | [原图菜单、遮罩与音轨采样](skills/galgame-port/references/renpy/cases/harame.md) |
-| [妻蜜ねぶり](https://github.com/keshi77Y/galgame-port/tree/case/tumamitu) | Ren’Py | 回放快进时隐藏界面，恢复后还在原句吗？ | [恢复首击与快进定时器](skills/galgame-port/references/renpy/cases/tumamitu.md) |
-| [らぶらぶらいふ](https://github.com/keshi77Y/galgame-port/tree/case/lll) | Ren’Py | 同一角色有两个按钮，应该记录哪一个？ | [分时段选人、同名按钮与条件对白](skills/galgame-port/references/renpy/cases/lll.md) |
-| [らぶらぶ☆プリンセス](https://github.com/keshi77Y/galgame-port/tree/case/llp) | Ren’Py | 片尾放完，为什么追加故事还没开放？ | [共用章节、片尾后剧情与追加解锁](skills/galgame-port/references/renpy/cases/llp.md) |
-| [らぶらぶシスターズ](https://github.com/keshi77Y/galgame-port/tree/case/lls) | Ren’Py | 换个通关顺序，全员入口还会出现吗？ | [五组进度、选择点恢复与全员分支](skills/galgame-port/references/renpy/cases/lls.md) |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | 原生引擎 | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 官中换版后，怎样确认缺文补齐且回想没有错位？ | [缺文、换版与读档](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
-| [母娘乱馆](https://github.com/keshi77Y/galgame-port/tree/case/oyakorankan) | 原生引擎 | 文字窗能开启自动，为什么关不掉？ | [悬停高亮与跨路线读档](skills/galgame-port/references/native/cases/oyakorankan.md) |
-| [母烂漫](https://github.com/keshi77Y/galgame-port/tree/case/haharanman) | 原生引擎 | 从全解锁切回主线为何黑屏？ | [SDL 退出与混合编码](skills/galgame-port/references/native/cases/haharanman.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g1) | Godot | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-port/references/godot/cases/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g2) | Godot | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-port/references/godot/cases/kasumi-g2.md) |
-| [恶之女干部 2](https://github.com/keshi77Y/galgame-port/tree/case/akuonna2) | Godot | 开了沉浸模式，为什么系统栏还在？ | [窗口偏好、改名返回与匿名姓名](skills/galgame-port/references/godot/cases/akuonna2.md) |
-| [恶之女干部 满月之夜](https://github.com/keshi77Y/galgame-port/tree/case/akuonna-fmn) | Godot | 放大菜单后为什么露出两套按钮？ | [焦点图、触摸穿透与收集隔离](skills/galgame-port/references/godot/cases/akuonna-fmn.md) |
-| [巨乳幻想4](https://github.com/keshi77Y/galgame-port/tree/case/kf4) | Godot | 选了原装，为什么预览还是特典服装？ | [换装、剧情用图与转场读档](skills/galgame-port/references/godot/cases/kf4.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-port/tree/case/moon1) | Godot | 为什么正常读有音乐，重新进入却静音？ | [错题本、跨句退场与四种入口复测](skills/galgame-port/references/godot/cases/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-port/tree/case/fv2) | Godot + Ren’Py | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-port/references/shared/cases/fv2.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-port/tree/case/sanoba) | Godot | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-port/references/godot/cases/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-port/tree/case/limelight) | Godot | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-port/references/godot/cases/limelight.md) |
-| [妻子的大学生活](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g1) | Godot | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-port/references/godot/cases/wanakuri-g1.md) |
-| [迷上小伙的兼职太太](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g2) | Godot | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-port/references/godot/cases/wanakuri-g2.md) |
-| [大阪烧店的阿姨](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g3) | Godot | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-port/references/godot/cases/wanakuri-g3.md) |
-
-## 在仓库根目录试跑
-
-以下命令只检查合成记录。实际工程需要独立采集，详见[验证指南](skills/galgame-port/references/shared/validation.md)。
-
-```sh
-python skills/galgame-port/scripts/check_port.py
-python skills/galgame-port/scripts/check_native.py
-python skills/galgame-port/scripts/check_gallery.py
-```
-
-新增作品时先归入实际路线，再更新总索引，最后提炼共用方法。见[维护流程](CONTRIBUTING.md)。
-
-[双端研究](https://github.com/keshi77Y/renpy-godot-porting-study) · [本地画面复核](https://github.com/keshi77Y/galgame-gpu-review) · [跨版本回归](https://github.com/keshi77Y/zetesis-logon)
-
-原创文档、脚本与合成样例采用 [MIT 许可](LICENSE)。图册、插画、角色设计、PDF 和对照截图另行管理。安装内容不含游戏包、原作素材或私人记录。
-
-<details>
-<summary>彩蛋 · 最初的移植图册</summary>
-
-这八页记录了最初做移植时遇到的问题。
-
-[在线翻阅](https://github.com/keshi77Y/galgame-port/tree/artbook) · [下载 PDF（24.2 MiB）](https://raw.githubusercontent.com/keshi77Y/galgame-port/artbook/VN-Porting-Illustrated.pdf)
-
-</details>
+本案例只公开汇总数据、工程方法和合成样例。原作图像、台词、安装包、签名材料和设备日志均未收录。
