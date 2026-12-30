@@ -40,6 +40,9 @@ WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
 | [邪娠娼館](https://github.com/keshi77Y/galgame-port/tree/case/jashin) | Ren’Py | 只看了一次回想，为什么主线多了五张 CG？ | [连播隔离与 APK 文件名](skills/galgame-port/references/renpy/cases/jashin.md) |
 | [孕女](https://github.com/keshi77Y/galgame-port/tree/case/harame) | Ren’Py | 鉴赏图都能打开，为什么翻页时还是一串编号？ | [原图菜单、遮罩与音轨采样](skills/galgame-port/references/renpy/cases/harame.md) |
 | [妻蜜ねぶり](https://github.com/keshi77Y/galgame-port/tree/case/tumamitu) | Ren’Py | 回放快进时隐藏界面，恢复后还在原句吗？ | [恢复首击与快进定时器](skills/galgame-port/references/renpy/cases/tumamitu.md) |
+| [らぶらぶらいふ](https://github.com/keshi77Y/galgame-port/tree/case/lll) | Ren’Py | 同一角色有两个按钮，应该记录哪一个？ | [分时段选人、同名按钮与条件对白](skills/galgame-port/references/renpy/cases/lll.md) |
+| [らぶらぶ☆プリンセス](https://github.com/keshi77Y/galgame-port/tree/case/llp) | Ren’Py | 片尾放完，为什么追加故事还没开放？ | [共用章节、片尾后剧情与追加解锁](skills/galgame-port/references/renpy/cases/llp.md) |
+| [らぶらぶシスターズ](https://github.com/keshi77Y/galgame-port/tree/case/lls) | Ren’Py | 换个通关顺序，全员入口还会出现吗？ | [五组进度、选择点恢复与全员分支](skills/galgame-port/references/renpy/cases/lls.md) |
 | [妻中蜜1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | 原生引擎 | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
 | [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
 | [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |

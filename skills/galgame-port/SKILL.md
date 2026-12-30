@@ -34,6 +34,9 @@ description: 接手或评估获得授权的 GAL、ADV 和视觉小说移植。�
 | [邪娠娼館](references/renpy/cases/jashin.md) | 回想连播误写主线收集与已读、全解锁切换、[RAPT 非 ASCII 文件名检查](references/renpy/rapt-release.md) |
 | [孕女](references/renpy/cases/harame.md) | 原图菜单与编号列表共用选项、遮罩命中和音轨采样时点 |
 | [妻蜜ねぶり](references/renpy/cases/tumamitu.md) | CG 差分首击恢复、隐藏回放暂停快进、两套界面共用动作 |
+| [らぶらぶらいふ](references/renpy/cases/lll.md) | 分时段选人、同名按钮与条件对白 |
+| [らぶらぶ☆プリンセス](references/renpy/cases/llp.md) | 共用章节、片尾后剧情与追加解锁 |
+| [らぶらぶシスターズ](references/renpy/cases/lls.md) | 五组进度、选择点恢复与全员分支 |
 | [妻中蜜1 · 原生对照](references/native/cases/tsumamigui-g1.md) | 空卷号、主画面误用、结局查表与片头误判 |
 | [妻中蜜2 · 原生对照](references/native/cases/tsumamigui-g2.md) | 事件位写入、全开隔离、字体裁切与恢复坐标 |
 | [妻中蜜3 · 原生对照](references/native/cases/tsumamigui-g3.md) | 兼容分支、两套脚本、原声听译与缺文披露 |
