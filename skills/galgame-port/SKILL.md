@@ -37,6 +37,8 @@ description: 接手或评估获得授权的 GAL、ADV 和视觉小说移植。�
 | [らぶらぶらいふ](references/renpy/cases/lll.md) | 分时段选人、同名按钮与条件对白 |
 | [らぶらぶ☆プリンセス](references/renpy/cases/llp.md) | 共用章节、片尾后剧情与追加解锁 |
 | [らぶらぶシスターズ](references/renpy/cases/lls.md) | 五组进度、选择点恢复与全员分支 |
+| [汪喵☆咖啡厅](references/renpy/cases/exhibit-wn.md) | ExHIBIT / SkyFish、存档截图时机与工作服差分 |
+| [喵咖啡玛奇朵](references/renpy/cases/exhibit-nc.md) | ExHIBIT / SkyFish、回想补文、已读持久化与快进松手 |
 | [妻中蜜1 · 原生对照](references/native/cases/tsumamigui-g1.md) | 空卷号、主画面误用、结局查表与片头误判 |
 | [妻中蜜2 · 原生对照](references/native/cases/tsumamigui-g2.md) | 事件位写入、全开隔离、字体裁切与恢复坐标 |
 | [妻中蜜3 · 原生对照](references/native/cases/tsumamigui-g3.md) | 原声听译与缺文披露、官中换版、消息错位和鉴赏隔离 |

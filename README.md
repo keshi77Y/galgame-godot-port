@@ -43,6 +43,8 @@ WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
 | [らぶらぶらいふ](https://github.com/keshi77Y/galgame-port/tree/case/lll) | Ren’Py | 同一角色有两个按钮，应该记录哪一个？ | [分时段选人、同名按钮与条件对白](skills/galgame-port/references/renpy/cases/lll.md) |
 | [らぶらぶ☆プリンセス](https://github.com/keshi77Y/galgame-port/tree/case/llp) | Ren’Py | 片尾放完，为什么追加故事还没开放？ | [共用章节、片尾后剧情与追加解锁](skills/galgame-port/references/renpy/cases/llp.md) |
 | [らぶらぶシスターズ](https://github.com/keshi77Y/galgame-port/tree/case/lls) | Ren’Py | 换个通关顺序，全员入口还会出现吗？ | [五组进度、选择点恢复与全员分支](skills/galgame-port/references/renpy/cases/lls.md) |
+| [汪喵☆咖啡厅](https://github.com/keshi77Y/galgame-port/tree/case/exhibit-wn) | Ren’Py | 存档缩略图为什么拍到了菜单？ | [截图时机与工作服差分](skills/galgame-port/references/renpy/cases/exhibit-wn.md) |
+| [喵咖啡玛奇朵](https://github.com/keshi77Y/galgame-port/tree/case/exhibit-nc) | Ren’Py | 回想中间少了一段，怎样补回损坏台词？ | [语音槽配对与快进停止](skills/galgame-port/references/renpy/cases/exhibit-nc.md) |
 | [妻中蜜1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | 原生引擎 | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
 | [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
 | [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 官中换版后，怎样确认缺文补齐且回想没有错位？ | [缺文、换版与读档](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
