@@ -47,6 +47,7 @@ WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
 | [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
 | [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
 | [母娘乱馆](https://github.com/keshi77Y/galgame-port/tree/case/oyakorankan) | 原生引擎 | 文字窗能开启自动，为什么关不掉？ | [悬停高亮与跨路线读档](skills/galgame-port/references/native/cases/oyakorankan.md) |
+| [母烂漫](https://github.com/keshi77Y/galgame-port/tree/case/haharanman) | 原生引擎 | 从全解锁切回主线为何黑屏？ | [SDL 退出与混合编码](skills/galgame-port/references/native/cases/haharanman.md) |
 | [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g1) | Godot | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-port/references/godot/cases/kasumi-g1.md) |
 | [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g2) | Godot | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-port/references/godot/cases/kasumi-g2.md) |
 | [恶之女干部 2](https://github.com/keshi77Y/galgame-port/tree/case/akuonna2) | Godot | 开了沉浸模式，为什么系统栏还在？ | [窗口偏好、改名返回与匿名姓名](skills/galgame-port/references/godot/cases/akuonna2.md) |
