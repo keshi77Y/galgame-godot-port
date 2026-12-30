@@ -1,85 +1,30 @@
-# 视觉小说移植 · Galgame Port
+[← 总 Skill 首页](https://github.com/keshi77Y/galgame-port/tree/main)　·　[全部方法](skills/galgame-port/SKILL.md)　·　[English](https://github.com/keshi77Y/galgame-port/blob/main/README.en.md)
 
-[English](README.en.md)　·　[总 Skill](skills/galgame-port/SKILL.md)　·　[贡献案例](CONTRIBUTING.md)
+# 妻蜜ねぶり · 回放快进时隐藏界面，恢复后还在原句吗？
 
-**读档后，下一句还会走到原来的分支吗？** 从一条可以重走的路径开始，对照原作、当前构建和实际操作。一个 `$galgame-port` 覆盖三条移植路线，安装一次即可按作品查阅。
 
-| 实现路线 | 适合的工程 | 先看一个案例 |
+> 请用 $galgame-port 分别检查普通版与追加版的 CG 鉴赏和场景回放。先翻到一张差分，再隐藏并恢复。回放里开快进后立即隐藏，停留几个定时周期再恢复。记录每一步的图片索引、对白位置和自然收集变化。
+
+## 两类跳动要分开查
+
+玩家在鉴赏和回放里找不到隐藏键。给两个入口加上按钮后，需要分别检查触控和计时。隐藏时整页仍然接受输入，快进时即使没人点击，定时器也可能继续请求下一句。
+
+| 最短操作 | 观察点 | 出现偏差时先查 |
 | --- | --- | --- |
-| [Godot](skills/galgame-port/references/godot/engine.md) | 场景树、剧情控制器、信号与异步资源 | [切页时闪过的旧图](skills/galgame-port/references/godot/cases/limelight.md) |
-| [Ren’Py](skills/galgame-port/references/renpy/engine.md) | 脚本转译、Screen、ATL、回滚与外置解释器 | [灰色快读键与误翻页](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [原生引擎](skills/galgame-port/references/native/engine.md) | 沿用原脚本，在原引擎或兼容运行时上适配 | [购买后重启仍上锁](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
+| 在一张有下一差分的图上隐藏，点击原翻图区域 | 第一次只恢复控件，再主动翻图才变一次 | 恢复键与底层翻图键是否同时接到手势 |
+| 在一条非末尾对白开快进，隐藏后完全不操作 | 隐藏期间的对白位置保持不变 | 快进定时器是否还在返回推进动作 |
+| 恢复后继续等，再主动推进 | 等待期间保持原句，主动操作后才继续 | 恢复控件时是否重新启用了之前的快进 |
 
-**共用方法**　[定范围](skills/galgame-port/references/shared/workflow.md) · [排优先级](skills/galgame-port/references/shared/delivery.md) · [分支对账](skills/galgame-port/references/shared/validation.md#scope) · [界面](skills/galgame-port/references/shared/ui.md) · [触控](skills/galgame-port/references/shared/android.md) · [性能](skills/galgame-port/references/shared/performance.md) · [双端对照](skills/galgame-port/references/shared/differences.md)
+## 给隐藏状态一个独立的输入分支
 
-## 命令安装
+在 Ren’Py Screen 中，隐藏时只保留铺满画面的恢复按钮及恢复用的按键映射。把翻图、正文推进和快进定时器放在可见分支。隐藏回放时同时暂停快进，恢复只修改界面可见性。原生和适配界面共用同一个动作，避免一边关闭了定时器，另一边只隐藏了文字。
 
-使用 Codex 自带的技能安装器和 Python 3.11+。第一条用于 Windows PowerShell，第二条用于 macOS 或 Linux。自定义了 CODEX_HOME 时替换安装器目录。已有同名目录时先核对本地改动，安装器不会覆盖它。
+本例的回放定时周期为 70 毫秒，快进用例在隐藏和恢复后各观察约 415 毫秒。两次等待后仍在同一处对白。这里比较的是脚本位置，相邻两句可能共用一张画面。
 
-```powershell
-py "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
-```
+## 如何确认画面与收集
 
-```sh
-python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo keshi77Y/galgame-port --path skills/galgame-port
-```
+- 普通版和追加版分别进入鉴赏，隐藏后直接比对原图，两个首图样本像素一致。另选一组多差分图片，用返回键恢复后再翻一次，索引只增加一次。
+- 两版回放分别试原生键与适配键。退出后关闭全解锁，比较自然收集摘要。再用独立用例检查快进中隐藏。仅比对列表格数可能漏掉条目替换，见[回想隔离](skills/galgame-port/references/renpy/cases/jashin.md)。
+- 以上取自 Ren’Py 8.6.2 的 Windows 隔离测试。隐藏测试在后续文字修订前完成。0.9.1 成品用配套读取器核对了 64 个游戏文件与 311 个引擎公共文件。清单回读无法验证手机触控、后台恢复或所有差分的实际显示。
 
-在下一次对话中试试这条指令。
-
-> 请用 $galgame-port 接手当前工程。先确认实际运行路线，再从原作找一条遗漏分支。选择前存档，两边各走一次，重启后核对下一句、声音与收集状态，说明还没测到哪里。
-
-## 按作品浏览
-
-作品名打开对应分支，最右列直接阅读主分支的同一份案例。三部《妻中蜜》来自 AliceHub 兼容运行时，《近月 2 FV》保留双端取样。空快档一例使用合成数据。
-
-WanaKuri 三作在表中使用中文简称，日文全名见各篇正文。
-
-| 作品或示例 | 路线 | 从一个问题入手 | 主分支记录 |
-| --- | --- | --- | --- |
-| [空快档反例](https://github.com/keshi77Y/galgame-port/tree/case/renpy-quickload) | Ren’Py | 快读键变灰后为什么还能推进？ | [第 7 步](skills/galgame-port/references/renpy/cases/quickload.md) |
-| [邪娠娼館](https://github.com/keshi77Y/galgame-port/tree/case/jashin) | Ren’Py | 只看了一次回想，为什么主线多了五张 CG？ | [连播隔离与 APK 文件名](skills/galgame-port/references/renpy/cases/jashin.md) |
-| [孕女](https://github.com/keshi77Y/galgame-port/tree/case/harame) | Ren’Py | 鉴赏图都能打开，为什么翻页时还是一串编号？ | [原图菜单、遮罩与音轨采样](skills/galgame-port/references/renpy/cases/harame.md) |
-| [妻蜜ねぶり](https://github.com/keshi77Y/galgame-port/tree/case/tumamitu) | Ren’Py | 回放快进时隐藏界面，恢复后还在原句吗？ | [恢复首击与快进定时器](skills/galgame-port/references/renpy/cases/tumamitu.md) |
-| [らぶらぶらいふ](https://github.com/keshi77Y/galgame-port/tree/case/lll) | Ren’Py | 同一角色有两个按钮，应该记录哪一个？ | [分时段选人、同名按钮与条件对白](skills/galgame-port/references/renpy/cases/lll.md) |
-| [らぶらぶ☆プリンセス](https://github.com/keshi77Y/galgame-port/tree/case/llp) | Ren’Py | 片尾放完，为什么追加故事还没开放？ | [共用章节、片尾后剧情与追加解锁](skills/galgame-port/references/renpy/cases/llp.md) |
-| [らぶらぶシスターズ](https://github.com/keshi77Y/galgame-port/tree/case/lls) | Ren’Py | 换个通关顺序，全员入口还会出现吗？ | [五组进度、选择点恢复与全员分支](skills/galgame-port/references/renpy/cases/lls.md) |
-| [妻中蜜1](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g1) | 原生引擎 | 缺一张图时，为什么不能把后面的编号前移？ | [空号与结局边界](skills/galgame-port/references/native/cases/tsumamigui-g1.md) |
-| [妻中蜜2](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g2) | 原生引擎 | 已经扣款，重启后为什么仍然锁着？ | [购买与普通档](skills/galgame-port/references/native/cases/tsumamigui-g2.md) |
-| [妻中蜜3](https://github.com/keshi77Y/galgame-port/tree/case/tsumamigui-g3) | 原生引擎 | 原始消息已经变成问号，哪些还能恢复？ | [原声与缺文](skills/galgame-port/references/native/cases/tsumamigui-g3.md) |
-| [人妻♪かすみさん 第一部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g1) | Godot | 片尾音乐在响，前奏为什么不见了？ | [同曲重启与回放译文](skills/galgame-port/references/godot/cases/kasumi-g1.md) |
-| [人妻♪かすみさん 第二部](https://github.com/keshi77Y/galgame-port/tree/case/kasumi-g2) | Godot | 退回一页，为什么再也回不到上个选择？ | [长段回退与分支状态](skills/galgame-port/references/godot/cases/kasumi-g2.md) |
-| [恶之女干部 2](https://github.com/keshi77Y/galgame-port/tree/case/akuonna2) | Godot | 开了沉浸模式，为什么系统栏还在？ | [窗口偏好、改名返回与匿名姓名](skills/galgame-port/references/godot/cases/akuonna2.md) |
-| [恶之女干部 满月之夜](https://github.com/keshi77Y/galgame-port/tree/case/akuonna-fmn) | Godot | 放大菜单后为什么露出两套按钮？ | [焦点图、触摸穿透与收集隔离](skills/galgame-port/references/godot/cases/akuonna-fmn.md) |
-| [巨乳幻想4](https://github.com/keshi77Y/galgame-port/tree/case/kf4) | Godot | 选了原装，为什么预览还是特典服装？ | [换装、剧情用图与转场读档](skills/galgame-port/references/godot/cases/kf4.md) |
-| [近月少女的礼仪](https://github.com/keshi77Y/galgame-port/tree/case/moon1) | Godot | 为什么正常读有音乐，重新进入却静音？ | [错题本、跨句退场与四种入口复测](skills/galgame-port/references/godot/cases/moon1.md) |
-| [近月 2 FV](https://github.com/keshi77Y/galgame-port/tree/case/fv2) | Godot + Ren’Py | 工具栏收起后，点原来的保存键为什么会翻页？ | [触控与双端内存](skills/galgame-port/references/shared/cases/fv2.md) |
-| [魔女的夜宴](https://github.com/keshi77Y/galgame-port/tree/case/sanoba) | Godot | 已经走到 12 个结局，为什么还有 561 行没走到？ | [剧情覆盖与复测](skills/galgame-port/references/godot/cases/sanoba.md) |
-| [橘光柠水随想曲](https://github.com/keshi77Y/galgame-port/tree/case/limelight) | Godot | 鉴赏切页时闪过旧图，为什么只看最后一帧查不到？ | [逐帧检查与单包交付](skills/galgame-port/references/godot/cases/limelight.md) |
-| [妻子的大学生活](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g1) | Godot | 长音效为什么会重复，还会跟到下一句？ | [音效与旧档](skills/galgame-port/references/godot/cases/wanakuri-g1.md) |
-| [迷上小伙的兼职太太](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g2) | Godot | 隐藏后第一次点按为什么会选错分支或换图？ | [隐藏与收集](skills/galgame-port/references/godot/cases/wanakuri-g2.md) |
-| [大阪烧店的阿姨](https://github.com/keshi77Y/galgame-port/tree/case/wanakuri-g3) | Godot | 临界分数该进哪条线，片尾前后证据一样吗？ | [结局边界](skills/galgame-port/references/godot/cases/wanakuri-g3.md) |
-
-## 在仓库根目录试跑
-
-以下命令只检查合成记录。实际工程需要独立采集，详见[验证指南](skills/galgame-port/references/shared/validation.md)。
-
-```sh
-python skills/galgame-port/scripts/check_port.py
-python skills/galgame-port/scripts/check_native.py
-python skills/galgame-port/scripts/check_gallery.py
-```
-
-新增作品时先归入实际路线，再更新总索引，最后提炼共用方法。见[维护流程](CONTRIBUTING.md)。
-
-[双端研究](https://github.com/keshi77Y/renpy-godot-porting-study) · [本地画面复核](https://github.com/keshi77Y/galgame-gpu-review) · [跨版本回归](https://github.com/keshi77Y/zetesis-logon)
-
-原创文档、脚本与合成样例采用 [MIT 许可](LICENSE)。图册、插画、角色设计、PDF 和对照截图另行管理。安装内容不含游戏包、原作素材或私人记录。
-
-<details>
-<summary>彩蛋 · 最初的移植图册</summary>
-
-这八页记录了最初做移植时遇到的问题。
-
-[在线翻阅](https://github.com/keshi77Y/galgame-port/tree/artbook) · [下载 PDF（24.2 MiB）](https://raw.githubusercontent.com/keshi77Y/galgame-port/artbook/VN-Porting-Illustrated.pdf)
-
-</details>
+可对照[另一部作品的首击恢复](skills/galgame-port/references/godot/cases/wanakuri-g2.md)与[界面验收](skills/galgame-port/references/shared/ui.md)。
