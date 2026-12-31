@@ -43,7 +43,7 @@ description: 接手或评估获得授权的 GAL、ADV 和视觉小说移植。�
 | [妻中蜜2 · 原生对照](references/native/cases/tsumamigui-g2.md) | 事件位写入、全开隔离、字体裁切与恢复坐标 |
 | [妻中蜜3 · 原生对照](references/native/cases/tsumamigui-g3.md) | 原声听译与缺文披露、官中换版、消息错位和鉴赏隔离 |
 | [母娘乱馆 · 原生移植](references/native/cases/oyakorankan.md) | APK 资源直读与升级去重、自动播放与悬停高亮、放大触控、跨路线读档和通关门槛 |
-| [母烂漫 · 原生移植](references/native/cases/haharanman.md) | 全解锁往返黑屏、SDL 线程退出、姓名栏与曲名混合编码 |
+| [母烂漫 · 原生移植](references/native/cases/haharanman.md) | [签名包对齐检查](scripts/check_apk_slices.py)、真机升级去重、全解锁往返黑屏与混合编码 |
 | [人妻♪かすみさん 第一部](references/godot/cases/kasumi-g1.md) | 同曲进入片尾的播放游标、回放译文错位与独立头像 |
 | [人妻♪かすみさん 第二部](references/godot/cases/kasumi-g2.md) | 长段撤销与跨选项回退、普通收集、无入口脚本 |
 | [恶之女干部 2](references/godot/cases/akuonna2.md) | 沉浸模式被窗口偏好覆盖、输入法返回误开局、匿名发言者缺字 |

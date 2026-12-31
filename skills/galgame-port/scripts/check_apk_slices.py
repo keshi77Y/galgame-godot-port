@@ -44,7 +44,18 @@ if __name__ == "__main__":
     parser.add_argument("apk", type=Path)
     parser.add_argument("--prefix", default="assets/")
     parser.add_argument("--min-mib", default=20, type=int)
+    parser.add_argument("--require-alignment", type=int, choices=(4096, 16384),
+                        help="Fail on any selected compressed, encrypted or misaligned entry")
     args = parser.parse_args()
     if args.min_mib < 0:
         parser.error("Expected nonnegative --min-mib")
-    print(json.dumps(inspect(args.apk, args.prefix, args.min_mib << 20), indent=2))
+    report = inspect(args.apk, args.prefix, args.min_mib << 20)
+    if args.require_alignment:
+        report["alignment_bytes"] = args.require_alignment
+        report["failed_entries"] = [
+            row["name"] for row in report["entries"]
+            if not row["stored"] or row["start"] % args.require_alignment
+        ]
+    print(json.dumps(report, indent=2))
+    if report.get("failed_entries"):
+        raise SystemExit(1)
