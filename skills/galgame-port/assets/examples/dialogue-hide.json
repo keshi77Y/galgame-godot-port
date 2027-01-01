@@ -1,0 +1,12 @@
+{
+  "story": {
+    "before":   {"visible": true,  "message": "a", "count": 7, "save": "slot-A"},
+    "hidden":   {"visible": false, "message": "a", "count": 7, "save": "slot-A"},
+    "restored": {"visible": true,  "message": "a", "count": 7, "save": "slot-A"}
+  },
+  "replay": {
+    "before":   {"visible": true,  "message": "b", "count": 1, "save": "slot-B"},
+    "hidden":   {"visible": false, "message": "b", "count": 1, "save": "slot-B"},
+    "restored": {"visible": true,  "message": "b", "count": 1, "save": "slot-B"}
+  }
+}
